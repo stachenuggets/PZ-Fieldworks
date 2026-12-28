@@ -4,12 +4,15 @@
 
 The CI-4 occupies 0.798 × 0.637 m, stands 0.493 m high and has 7,048 triangles. Four jugs feed a common manifold and one hose. The chipped enamel, timber runners, pressure gauge and threaded connector are part of the model. Numbers and colors identify the tanks even when the labels are small.
 
-| Tank | Supply in the main inventory | Target |
-| --- | --- | --- |
-| Red 1 | Fertilizer | Living crop without fertilizer or compost |
-| Yellow 2 | Mildew Spray | Mildew |
-| Blue 3 | Pest Flies Spray | Flies |
-| Green 4 | Slug Repellent | Slugs |
+The jugs carry numbers only, because any tank can hold any supply:
+
+| Supply | Target |
+| --- | --- |
+| Fertilizer | Living crop without fertilizer or compost |
+| Mildew Spray | Mildew |
+| Pest Flies Spray | Flies |
+| Aphid Spray | Aphids |
+| Slug Repellent | Slugs |
 
 ## Files
 
@@ -31,7 +34,7 @@ The connector slides 24 mm and turns 25 degrees. In the artist scene and equipme
 
 ## In the mod
 
-Drop intact Iron Pipes on adjoining outdoor tiles alongside crops. Carry the injector and supplies. Right-click the inlet pipe and pick a treatment, or start from the injector to preview the run. The network can branch. Reach includes the final step from pipe to crop. Each successful treatment consumes one dose, up to eight plants per connection. Disconnecting a pipe interrupts stale work. This is a portable tool and does not run automatically.
+Drop intact Iron Pipes on adjoining outdoor tiles alongside crops. Carry the injector and supplies. Right-click the inlet pipe and pick a treatment, or start from the injector to preview the run. The network can branch. Reach includes the final step from pipe to crop. Each successful treatment consumes one dose, up to eight plants per connection. Disconnecting a pipe interrupts stale work. With LiveWater and Live Water Management enabled, it can also be loaded, set by a sprinkler pipe and left to treat crops automatically.
 
 ## Rebuild
 

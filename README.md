@@ -56,7 +56,7 @@ Drip lines do not carry treatments. Areas that are not loaded are not treated. A
 - [ ] Play-test in game: tools, animations, loading tanks, treatment through sprinklers.
 - [ ] Test multiplayer. Other players may see out-of-date tank contents until they use the injector.
 - [ ] Show tank status on the Live Water Management computer (a change in that mod).
-- [ ] **Art:** the jug colors now mark tank numbers, not fixed contents. Remove or neutralize any supply names on the jugs.
+- [ ] **Art:** the supply names are gone from the injector's jug labels, since any tank can hold any supply. The preview GIF and catalogue images still show the old labels and need a new render.
 - [ ] **Art (optional):** the roller uses its normal push animation when making furrows.
 
 ## Install

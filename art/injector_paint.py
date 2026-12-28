@@ -44,9 +44,8 @@ def paint():
         d=ImageDraw.Draw(label)
         d.rounded_rectangle((6,6,121,121),10,outline='#ffecc5',width=4)
         ink='#21382f' if i==1 else '#fff2d4'
-        d.text((64,48),str(i+1),font=font(76),anchor='mm',fill=ink,stroke_width=1)
-        word=['FERTILIZER','MILDEW','INSECT','SLUG'][i]
-        d.text((64,104),word,font=font(14),anchor='mm',fill=ink)
+        # Number only. Any tank can hold any supply.
+        d.text((64,64),str(i+1),font=font(76),anchor='mm',fill=ink,stroke_width=1)
         a=np.asarray(label,float)*(.87+.15*noise(9,7))+(noise(128,128)-.5)*20
         place(16+i,Image.fromarray(a.clip(0,255).astype('uint8')))
     dial=Image.new('RGB',(128,128),'#efdfbc')
