@@ -1,0 +1,15 @@
+{
+    "Tooltip_FW_PowerTiller": "Abre surcos en el suelo. Gasta primero la gasolina del depósito y luego la gasolina pura del inventario. <LINE> Haz clic derecho en el inventario principal para usar o reparar.",
+    "Tooltip_FW_BagMower": "Recoge la hierba cortada en una bolsa. Gasta primero la gasolina del depósito y luego la gasolina pura del inventario. <LINE> Haz clic derecho en el inventario principal para usar o reparar.",
+    "Tooltip_FW_WheelHoe": "Quita hierbas junto a cultivos vivos. <LINE> Lleva dos manojos de hierba por planta para cubrir el suelo. <LINE> Haz clic derecho en el inventario principal para usar o reparar.",
+    "Tooltip_FW_BedRoller": "Prepara surcos vacíos para obtener +1 en Agricultura al sembrar con el sembrador (máximo 10). <LINE> Haz clic derecho en el inventario principal para usar o reparar.",
+    "Tooltip_FW_RowDibbler": "Usa una semilla por surco seleccionado. <LINE> Lleva el sembrador y las semillas en el inventario principal. <LINE> Haz clic derecho para ajustar el espaciado o alternar cultivos.",
+    "Tooltip_FW_SprayLine": "Riega hasta ocho parcelas en línea recta. <LINE> Lleva agua sin mezclar o usa un barril de lluvia cercano. <LINE> Haz clic derecho para elegir la fuente y el nivel de riego.",
+    "Tooltip_FW_MowerBlade": "Cambia una cuchilla gastada en el menú de mantenimiento del cortacésped.",
+    "Tooltip_FW_BluntBlade": "Lima los filos para reutilizar la cuchilla.",
+    "Tooltip_FW_TillerTines": "Coloca el juego desde el menú de mantenimiento de la motoazada.",
+    "Tooltip_FW_WornTines": "Endereza y lima las cuchillas para reutilizarlas.",
+    "Tooltip_FW_LightCatcher": "Bolsa ligera estándar. Guárdala al instalar una bolsa más grande.",
+    "Tooltip_FW_CanvasCatcher": "Duplica la capacidad de hierba. Añade 0,30 de peso.",
+    "Tooltip_FW_ServiceKit": "Restaura hasta un 40% de estado. Repara las cuchillas por separado."
+}

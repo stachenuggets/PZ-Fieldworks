@@ -1,0 +1,747 @@
+module Base
+{
+    model FW_Drive_PowerTiller_Scuffed
+    {
+        mesh = Static/FW_Drive_PowerTiller,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Drive_PowerTiller_Rusty
+    {
+        mesh = Static/FW_Drive_PowerTiller,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Held_PowerTiller_Scuffed
+    {
+        mesh = Static/FW_Held_PowerTiller,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Held_PowerTiller_Rusty
+    {
+        mesh = Static/FW_Held_PowerTiller,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Drive_BagMower_Scuffed
+    {
+        mesh = Static/FW_Drive_BagMower,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Drive_BagMower_Rusty
+    {
+        mesh = Static/FW_Drive_BagMower,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Held_BagMower_Scuffed
+    {
+        mesh = Static/FW_Held_BagMower,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Held_BagMower_Rusty
+    {
+        mesh = Static/FW_Held_BagMower,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Drive_WheelHoe_Scuffed
+    {
+        mesh = Static/FW_Drive_WheelHoe,
+        texture = WorldItems/FW_WheelHoe_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Drive_WheelHoe_Rusty
+    {
+        mesh = Static/FW_Drive_WheelHoe,
+        texture = WorldItems/FW_WheelHoe_Rusty,
+        scale = 1.0,
+    }
+    model FW_Held_WheelHoe_Scuffed
+    {
+        mesh = Static/FW_Held_WheelHoe,
+        texture = WorldItems/FW_WheelHoe_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Held_WheelHoe_Rusty
+    {
+        mesh = Static/FW_Held_WheelHoe,
+        texture = WorldItems/FW_WheelHoe_Rusty,
+        scale = 1.0,
+    }
+    model FW_Drive_BedRoller_Scuffed
+    {
+        mesh = Static/FW_Drive_BedRoller,
+        texture = WorldItems/FW_BedRoller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Drive_BedRoller_Rusty
+    {
+        mesh = Static/FW_Drive_BedRoller,
+        texture = WorldItems/FW_BedRoller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Held_BedRoller_Scuffed
+    {
+        mesh = Static/FW_Held_BedRoller,
+        texture = WorldItems/FW_BedRoller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Held_BedRoller_Rusty
+    {
+        mesh = Static/FW_Held_BedRoller,
+        texture = WorldItems/FW_BedRoller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Drive_RowDibbler_Scuffed
+    {
+        mesh = Static/FW_Drive_RowDibbler,
+        texture = WorldItems/FW_RowDibbler_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Drive_RowDibbler_Rusty
+    {
+        mesh = Static/FW_Drive_RowDibbler,
+        texture = WorldItems/FW_RowDibbler_Rusty,
+        scale = 1.0,
+    }
+    model FW_Held_RowDibbler_Scuffed
+    {
+        mesh = Static/FW_Held_RowDibbler,
+        texture = WorldItems/FW_RowDibbler_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Held_RowDibbler_Rusty
+    {
+        mesh = Static/FW_Held_RowDibbler,
+        texture = WorldItems/FW_RowDibbler_Rusty,
+        scale = 1.0,
+    }
+    model FW_Service_Mower_Scuffed
+    {
+        mesh = Static/FW_Service_Mower,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Service_Mower_Rusty
+    {
+        mesh = Static/FW_Service_Mower,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Service_Catcher_Scuffed
+    {
+        mesh = Static/FW_Service_Catcher,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Service_Catcher_Rusty
+    {
+        mesh = Static/FW_Service_Catcher,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Service_Stake_Scuffed
+    {
+        mesh = Static/FW_Service_Stake,
+        texture = WorldItems/FW_SprayLine_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Service_Stake_Rusty
+    {
+        mesh = Static/FW_Service_Stake,
+        texture = WorldItems/FW_SprayLine_Rusty,
+        scale = 1.0,
+    }
+    model FW_Service_Reel_Scuffed
+    {
+        mesh = Static/FW_Service_Reel,
+        texture = WorldItems/FW_SprayLine_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Service_Reel_Rusty
+    {
+        mesh = Static/FW_Service_Reel,
+        texture = WorldItems/FW_SprayLine_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_1
+    {
+        mesh = Static/FW_Roll_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_1_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_1_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_2
+    {
+        mesh = Static/FW_Roll_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_2_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_2_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_3
+    {
+        mesh = Static/FW_Roll_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_3_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_3_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_4
+    {
+        mesh = Static/FW_Roll_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_4_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_4_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_5
+    {
+        mesh = Static/FW_Roll_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_5_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_5_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_6
+    {
+        mesh = Static/FW_Roll_PowerTiller_6,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_6_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_6,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_6_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_6,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_7
+    {
+        mesh = Static/FW_Roll_PowerTiller_7,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_7_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_7,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_7_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_7,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_8
+    {
+        mesh = Static/FW_Roll_PowerTiller_8,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_8_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_8,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_8_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_8,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_9
+    {
+        mesh = Static/FW_Roll_PowerTiller_9,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_9_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_9,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_9_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_9,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_10
+    {
+        mesh = Static/FW_Roll_PowerTiller_10,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_10_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_10,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_10_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_10,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_11
+    {
+        mesh = Static/FW_Roll_PowerTiller_11,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_11_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_11,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_11_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_11,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_12
+    {
+        mesh = Static/FW_Roll_PowerTiller_12,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_12_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_12,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_12_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_12,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_13
+    {
+        mesh = Static/FW_Roll_PowerTiller_13,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_13_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_13,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_13_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_13,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_14
+    {
+        mesh = Static/FW_Roll_PowerTiller_14,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_14_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_14,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_14_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_14,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_15
+    {
+        mesh = Static/FW_Roll_PowerTiller_15,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_15_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_15,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_15_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_15,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_16
+    {
+        mesh = Static/FW_Roll_PowerTiller_16,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_16_Scuffed
+    {
+        mesh = Static/FW_Roll_PowerTiller_16,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_PowerTiller_16_Rusty
+    {
+        mesh = Static/FW_Roll_PowerTiller_16,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_1
+    {
+        mesh = Static/FW_Roll_BagMower_1,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_1_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_1,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_1_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_1,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_2
+    {
+        mesh = Static/FW_Roll_BagMower_2,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_2_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_2,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_2_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_2,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_3
+    {
+        mesh = Static/FW_Roll_BagMower_3,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_3_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_3,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_3_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_3,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_4
+    {
+        mesh = Static/FW_Roll_BagMower_4,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_4_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_4,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_4_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_4,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_5
+    {
+        mesh = Static/FW_Roll_BagMower_5,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_5_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_5,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_5_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_5,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_6
+    {
+        mesh = Static/FW_Roll_BagMower_6,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_6_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_6,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_6_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_6,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_7
+    {
+        mesh = Static/FW_Roll_BagMower_7,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_7_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_7,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_7_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_7,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_8
+    {
+        mesh = Static/FW_Roll_BagMower_8,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_8_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_8,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_8_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_8,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_9
+    {
+        mesh = Static/FW_Roll_BagMower_9,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_9_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_9,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_9_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_9,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_10
+    {
+        mesh = Static/FW_Roll_BagMower_10,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_10_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_10,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_10_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_10,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_11
+    {
+        mesh = Static/FW_Roll_BagMower_11,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_11_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_11,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_11_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_11,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_12
+    {
+        mesh = Static/FW_Roll_BagMower_12,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_12_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_12,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_12_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_12,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_13
+    {
+        mesh = Static/FW_Roll_BagMower_13,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_13_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_13,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_13_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_13,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_14
+    {
+        mesh = Static/FW_Roll_BagMower_14,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_14_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_14,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_14_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_14,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_15
+    {
+        mesh = Static/FW_Roll_BagMower_15,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_15_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_15,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_15_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_15,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_16
+    {
+        mesh = Static/FW_Roll_BagMower_16,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_16_Scuffed
+    {
+        mesh = Static/FW_Roll_BagMower_16,
+        texture = WorldItems/FW_BagMower_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Roll_BagMower_16_Rusty
+    {
+        mesh = Static/FW_Roll_BagMower_16,
+        texture = WorldItems/FW_BagMower_Rusty,
+        scale = 1.0,
+    }
+}

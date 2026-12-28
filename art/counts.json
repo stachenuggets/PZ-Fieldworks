@@ -1,0 +1,162 @@
+{
+  "PowerTiller": {
+    "meshes": 221,
+    "triangles": 5760,
+    "colors": 13,
+    "parts": [
+      [
+        "Drive",
+        984
+      ],
+      [
+        "Frame",
+        1080
+      ],
+      [
+        "Transport",
+        1412
+      ],
+      [
+        "Frame",
+        1428
+      ],
+      [
+        "Transport",
+        1760
+      ],
+      [
+        "Frame",
+        3320
+      ]
+    ],
+    "dimensions_m": [
+      0.71,
+      1.1844,
+      1.0273
+    ]
+  },
+  "BagMower": {
+    "meshes": 326,
+    "triangles": 7936,
+    "colors": 16,
+    "parts": [
+      [
+        "Frame",
+        368
+      ],
+      [
+        "Front",
+        1224
+      ],
+      [
+        "Frame",
+        1244
+      ],
+      [
+        "Rear",
+        2100
+      ],
+      [
+        "Frame",
+        2132
+      ],
+      [
+        "Drive",
+        2496
+      ],
+      [
+        "Frame",
+        4614
+      ]
+    ],
+    "dimensions_m": [
+      0.6349,
+      1.4075,
+      0.9782
+    ]
+  },
+  "SprayLine": {
+    "meshes": 111,
+    "triangles": 9420,
+    "colors": 9,
+    "parts": [
+      [
+        "Frame",
+        4924
+      ]
+    ],
+    "dimensions_m": [
+      0.76,
+      0.519,
+      0.5598
+    ]
+  },
+  "BedRoller": {
+    "meshes": 70,
+    "triangles": 8456,
+    "colors": 10,
+    "parts": [
+      [
+        "Drive",
+        3040
+      ],
+      [
+        "Frame",
+        3060
+      ],
+      [
+        "Drive",
+        3844
+      ],
+      [
+        "Frame",
+        4436
+      ]
+    ],
+    "dimensions_m": [
+      0.72,
+      1.314,
+      1.0299
+    ]
+  },
+  "RowDibbler": {
+    "meshes": 98,
+    "triangles": 3468,
+    "colors": 10,
+    "parts": [
+      [
+        "Drive",
+        1420
+      ],
+      [
+        "Frame",
+        1924
+      ]
+    ],
+    "dimensions_m": [
+      0.432,
+      1.541,
+      1.1183
+    ]
+  },
+  "WheelHoe": {
+    "meshes": 75,
+    "triangles": 2192,
+    "colors": 8,
+    "parts": [
+      [
+        "Drive",
+        584
+      ],
+      [
+        "Frame",
+        1242
+      ]
+    ],
+    "dimensions_m": [
+      0.5639,
+      1.6179,
+      1.0082
+    ]
+  }
+}

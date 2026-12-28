@@ -1,0 +1,67 @@
+module Fieldworks
+{
+    imports { Base }
+
+    item MowerBlade
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 0.65,
+        Icon = FW_MowerBlade,
+        Tooltip = Tooltip_FW_MowerBlade,
+    }
+
+    item BluntBlade
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 0.65,
+        Icon = FW_BluntBlade,
+        Tooltip = Tooltip_FW_BluntBlade,
+    }
+
+    item TillerTines
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 1.25,
+        Icon = FW_TillerTines,
+        Tooltip = Tooltip_FW_TillerTines,
+    }
+
+    item WornTines
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 1.25,
+        Icon = FW_WornTines,
+        Tooltip = Tooltip_FW_WornTines,
+    }
+
+    item LightCatcher
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 0.25,
+        Icon = FW_LightCatcher,
+        Tooltip = Tooltip_FW_LightCatcher,
+    }
+
+    item CanvasCatcher
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 0.55,
+        Icon = FW_CanvasCatcher,
+        Tooltip = Tooltip_FW_CanvasCatcher,
+    }
+
+    item ServiceKit
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 0.6,
+        Icon = FW_ServiceKit,
+        Tooltip = Tooltip_FW_ServiceKit,
+    }
+}

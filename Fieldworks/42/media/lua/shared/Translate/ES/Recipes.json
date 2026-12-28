@@ -1,0 +1,15 @@
+{
+    "CraftFWPowerTiller": "Fabricar motoazada",
+    "CraftFWBagMower": "Fabricar cortacésped con bolsa",
+    "CraftFWWheelHoe": "Fabricar azada de rueda",
+    "CraftFWBedRoller": "Fabricar rodillo de siembra",
+    "CraftFWRowDibbler": "Fabricar sembrador de una hilera",
+    "CraftFWSprayLine": "Fabricar línea de aspersores",
+    "MakeFWMowerBlade": "Fabricar cuchilla de cortacésped",
+    "MakeFWTillerTines": "Fabricar cuchillas de motoazada",
+    "RestoreFWMowerBlade": "Afilar cuchilla de cortacésped",
+    "RestoreFWTillerTines": "Restaurar cuchillas de motoazada",
+    "MakeFWLightCatcher": "Fabricar bolsa ligera para hierba",
+    "MakeFWCanvasCatcher": "Fabricar bolsa de lona para hierba",
+    "MakeFWServiceKit": "Preparar kit de mantenimiento agrícola"
+}

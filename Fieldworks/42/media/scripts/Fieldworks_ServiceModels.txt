@@ -1,0 +1,30 @@
+module Base
+{
+    model FW_Service_Mower
+    {
+        mesh = Static/FW_Service_Mower,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+
+    model FW_Service_Catcher
+    {
+        mesh = Static/FW_Service_Catcher,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+
+    model FW_Service_Reel
+    {
+        mesh = Static/FW_Service_Reel,
+        texture = WorldItems/FW_SprayLine,
+        scale = 1.0,
+    }
+
+    model FW_Service_Stake
+    {
+        mesh = Static/FW_Service_Stake,
+        texture = WorldItems/FW_SprayLine,
+        scale = 1.0,
+    }
+}

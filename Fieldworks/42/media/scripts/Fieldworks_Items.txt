@@ -1,0 +1,64 @@
+module Fieldworks
+{
+    imports { Base }
+
+    item PowerTiller
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 9.0,
+        Icon = FW_PowerTiller,
+        WorldStaticModel = FW_PowerTiller,
+        Tooltip = Tooltip_FW_PowerTiller,
+    }
+
+    item BagMower
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 8.0,
+        Icon = FW_BagMower,
+        WorldStaticModel = FW_BagMower,
+        Tooltip = Tooltip_FW_BagMower,
+    }
+
+    item WheelHoe
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 3.5,
+        Icon = FW_WheelHoe,
+        WorldStaticModel = FW_WheelHoe,
+        Tooltip = Tooltip_FW_WheelHoe,
+    }
+
+    item BedRoller
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 5.0,
+        Icon = FW_BedRoller,
+        WorldStaticModel = FW_BedRoller,
+        Tooltip = Tooltip_FW_BedRoller,
+    }
+
+    item RowDibbler
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 3.0,
+        Icon = FW_RowDibbler,
+        WorldStaticModel = FW_RowDibbler,
+        Tooltip = Tooltip_FW_RowDibbler,
+    }
+
+    item SprayLine
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 4.0,
+        Icon = FW_SprayLine,
+        WorldStaticModel = FW_SprayLine,
+        Tooltip = Tooltip_FW_SprayLine,
+    }
+}

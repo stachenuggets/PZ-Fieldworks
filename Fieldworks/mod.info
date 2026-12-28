@@ -1,0 +1,6 @@
+name=Fieldworks - Farm Equipment
+id=Fieldworks
+description=Build or scavenge six farm tools. Till soil, mow grass, weed crops, roll beds, plant seeds and water rows. Right-click equipment in your main inventory to get started.
+poster=poster.png
+versionMin=42.0.0
+modversion=0.4.0

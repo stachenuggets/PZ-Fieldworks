@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+    <m_Name>FW_PushBagMower</m_Name>
+    <m_AnimName>Bob_FW_PushBagMower</m_AnimName>
+    <m_Looped>true</m_Looped>
+    <m_BlendTime>0.12</m_BlendTime>
+    <m_BlendOutTime>0.16</m_BlendOutTime>
+    <m_SpeedScale>1.0</m_SpeedScale>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+    <m_Conditions x_name="534342db-9371-4e78-ab35-fe894edef8ee">
+        <m_Name>PerformingAction</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>FW_PushBagMower</m_Value>
+    </m_Conditions>
+    <m_SubStateBoneWeights>
+        <boneName>Dummy01</boneName>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Translation_Data</boneName>
+    </m_SubStateBoneWeights>
+    <m_Events x_name="30359101-089d-582e-8f27-f8e8927b897c">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.05744975</m_TimePc>
+        <m_ParameterValue>1</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="786a5e55-5d91-528d-a2d2-d8151cc5b8ef">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.10461470</m_TimePc>
+        <m_ParameterValue>2</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="418a21bf-eb29-5400-803d-ba1feb3224d0">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.13654117</m_TimePc>
+        <m_ParameterValue>3</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c0a202fa-8853-54e0-a52a-680c61760536">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.16354140</m_TimePc>
+        <m_ParameterValue>4</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="a6a28b66-5553-5cae-a274-3f07130daaf6">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.18822936</m_TimePc>
+        <m_ParameterValue>5</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="7efcf8be-3182-5465-9359-7a4ec7b0c5b9">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.21122245</m_TimePc>
+        <m_ParameterValue>6</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="9c241652-aa1e-5256-bfee-e3dd6d3157c8">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.23294454</m_TimePc>
+        <m_ParameterValue>7</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="07e20379-141a-591b-b482-a51351a7dd54">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.25438738</m_TimePc>
+        <m_ParameterValue>8</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="f7d24301-7c20-524e-8e53-421a936dd87a">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.27551015</m_TimePc>
+        <m_ParameterValue>9</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="f9a2ed1d-94f4-5fd0-afb7-4caa36c7775b">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.29692306</m_TimePc>
+        <m_ParameterValue>10</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="da7bc146-828a-5659-a5fe-85bb2ff48f71">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.31860711</m_TimePc>
+        <m_ParameterValue>11</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="b7da6004-ee1e-5300-a55e-1fc3aede439a">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.34173753</m_TimePc>
+        <m_ParameterValue>12</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c9de850f-9aa7-52fb-bed7-8f48bc14153a">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.36618089</m_TimePc>
+        <m_ParameterValue>13</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="e3465464-13f3-5858-b49f-b00a54e37a5f">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.39275149</m_TimePc>
+        <m_ParameterValue>14</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="23308527-03ef-54ec-80a2-efa011c7686d">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.42523933</m_TimePc>
+        <m_ParameterValue>15</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="8ad9b8b3-a980-5d11-9b9d-2c2655a894e4">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.47135319</m_TimePc>
+        <m_ParameterValue>16</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="613a685c-7413-597d-abc9-dc1d61d8e991">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.58118371</m_TimePc>
+        <m_ParameterValue>15</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="99a835c2-5603-5756-a404-1e27998f0bd0">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.62184060</m_TimePc>
+        <m_ParameterValue>14</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="a1f7f3b0-470c-5f69-b9b5-43f2ed45e5d2">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.65103708</m_TimePc>
+        <m_ParameterValue>13</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c23b546c-3ee1-534e-8535-a474f9f5c873">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.67547653</m_TimePc>
+        <m_ParameterValue>12</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="1ff3cbef-425d-5af5-a900-0303d2bf15d8">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.69682039</m_TimePc>
+        <m_ParameterValue>11</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="463659ef-5da0-5faf-9fed-5fab9d1d25df">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.71743710</m_TimePc>
+        <m_ParameterValue>10</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="a31fe62d-9ea6-50ba-bf5e-0735b166317d">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.73663666</m_TimePc>
+        <m_ParameterValue>9</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="bdca9f83-33d5-5e15-b30e-b5a2050fcc09">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.75569706</m_TimePc>
+        <m_ParameterValue>8</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c07da0cb-111b-58bd-aa9b-53061d8fadff">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.77443880</m_TimePc>
+        <m_ParameterValue>7</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="ead9a2f4-d25c-583d-a904-6c126bc15773">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.79343436</m_TimePc>
+        <m_ParameterValue>6</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="3217f321-8b4d-5587-8d0a-b4580973583b">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.81281324</m_TimePc>
+        <m_ParameterValue>5</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c4b93276-c5b0-52c7-9751-30076e2c6e29">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.83326589</m_TimePc>
+        <m_ParameterValue>4</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c86469c3-22bb-506e-94d5-c3bde86b4630">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.85457800</m_TimePc>
+        <m_ParameterValue>3</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c612f928-4880-574b-8969-ca1cae94e325">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.87936787</m_TimePc>
+        <m_ParameterValue>2</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="bec27d24-1fcd-58a1-a7a5-a2dcdcebf8ec">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.90839797</m_TimePc>
+        <m_ParameterValue>1</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="9746e27c-69d6-5e4b-9409-f8dd27e27bcf">
+        <m_EventName>FW_Wheel</m_EventName>
+        <m_TimePc>0.94968756</m_TimePc>
+        <m_ParameterValue>0</m_ParameterValue>
+    </m_Events>
+</animNode>

@@ -1,0 +1,71 @@
+VERSION = 1,
+
+option Fieldworks.BagSize
+{
+    type = integer,
+    min = 4,
+    max = 60,
+    default = 16,
+    page = Fieldworks,
+    translation = Fieldworks_BagSize,
+}
+
+option Fieldworks.FuelMultiplier
+{
+    type = double,
+    min = 0.25,
+    max = 5,
+    default = 1,
+    page = Fieldworks,
+    translation = Fieldworks_FuelMultiplier,
+}
+
+option Fieldworks.WearMultiplier
+{
+    type = double,
+    min = 0,
+    max = 5,
+    default = 1,
+    page = Fieldworks,
+    translation = Fieldworks_WearMultiplier,
+}
+
+option Fieldworks.NoiseMultiplier
+{
+    type = double,
+    min = 0,
+    max = 5,
+    default = 1,
+    page = Fieldworks,
+    translation = Fieldworks_NoiseMultiplier,
+}
+
+option Fieldworks.LootMultiplier
+{
+    type = double,
+    min = 0,
+    max = 10,
+    default = 1,
+    page = Fieldworks,
+    translation = Fieldworks_LootMultiplier,
+}
+
+option Fieldworks.MulchHours
+{
+    type = integer,
+    min = 1,
+    max = 336,
+    default = 72,
+    page = Fieldworks,
+    translation = Fieldworks_MulchHours,
+}
+
+option Fieldworks.HoseReach
+{
+    type = integer,
+    min = 1,
+    max = 12,
+    default = 8,
+    page = Fieldworks,
+    translation = Fieldworks_HoseReach,
+}

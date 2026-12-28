@@ -1,0 +1,15 @@
+{
+    "Tooltip_FW_PowerTiller": "Tills soil into furrows. <LINE> Uses the tank first, then carried pure gasoline. <LINE> Right-click in your main inventory to use or service.",
+    "Tooltip_FW_BagMower": "Cuts grass and bags the clippings. <LINE> Uses the tank first, then carried pure gasoline. <LINE> Right-click in your main inventory to use, empty or service.",
+    "Tooltip_FW_WheelHoe": "Clears weeds around living crops. <LINE> Carry two grass tufts per plant to spread mulch. <LINE> Right-click in your main inventory to use or service.",
+    "Tooltip_FW_BedRoller": "Roll empty furrows for an optional +1 Farming bonus <LINE> when planting with the dibbler (maximum 10). <LINE> Carry in your main inventory and right-click to use.",
+    "Tooltip_FW_RowDibbler": "Plants one seed per selected furrow. <LINE> Carry the dibbler and seeds in your main inventory. <LINE> Right-click to adjust spacing or alternate crops.",
+    "Tooltip_FW_SprayLine": "Waters up to eight plots in a straight line. <LINE> Carry unmixed water or use a nearby rain barrel. <LINE> Right-click to select the source and watering target.",
+    "Tooltip_FW_MowerBlade": "Replace a worn blade from the mower’s service menu.",
+    "Tooltip_FW_BluntBlade": "File the cutting edges to reuse this blade.",
+    "Tooltip_FW_TillerTines": "Fit the complete set from the tiller’s service menu.",
+    "Tooltip_FW_WornTines": "Straighten and file these tines to reuse them.",
+    "Tooltip_FW_LightCatcher": "Lightweight standard bag. Keep this when fitting a larger bag.",
+    "Tooltip_FW_CanvasCatcher": "Holds twice as many grass tufts. Adds 0.30 weight.",
+    "Tooltip_FW_ServiceKit": "Restores up to 40% frame condition. Cutters are serviced separately."
+}

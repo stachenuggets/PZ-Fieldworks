@@ -1,0 +1,67 @@
+module Base
+{
+    model FW_Held_PowerTiller
+    {
+        mesh = Static/FW_Held_PowerTiller,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Drive_PowerTiller
+    {
+        mesh = Static/FW_Drive_PowerTiller,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+
+    model FW_Held_BagMower
+    {
+        mesh = Static/FW_Held_BagMower,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+    model FW_Drive_BagMower
+    {
+        mesh = Static/FW_Drive_BagMower,
+        texture = WorldItems/FW_BagMower,
+        scale = 1.0,
+    }
+
+    model FW_Held_WheelHoe
+    {
+        mesh = Static/FW_Held_WheelHoe,
+        texture = WorldItems/FW_WheelHoe,
+        scale = 1.0,
+    }
+    model FW_Drive_WheelHoe
+    {
+        mesh = Static/FW_Drive_WheelHoe,
+        texture = WorldItems/FW_WheelHoe,
+        scale = 1.0,
+    }
+
+    model FW_Held_BedRoller
+    {
+        mesh = Static/FW_Held_BedRoller,
+        texture = WorldItems/FW_BedRoller,
+        scale = 1.0,
+    }
+    model FW_Drive_BedRoller
+    {
+        mesh = Static/FW_Drive_BedRoller,
+        texture = WorldItems/FW_BedRoller,
+        scale = 1.0,
+    }
+
+    model FW_Held_RowDibbler
+    {
+        mesh = Static/FW_Held_RowDibbler,
+        texture = WorldItems/FW_RowDibbler,
+        scale = 1.0,
+    }
+    model FW_Drive_RowDibbler
+    {
+        mesh = Static/FW_Drive_RowDibbler,
+        texture = WorldItems/FW_RowDibbler,
+        scale = 1.0,
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "PowerTiller": [
+    1,
+    72
+  ],
+  "BagMower": [
+    73,
+    128
+  ],
+  "BedRoller": [
+    129,
+    208
+  ],
+  "RowDibbler": [
+    209,
+    260
+  ],
+  "WheelHoe": [
+    261,
+    308
+  ]
+}

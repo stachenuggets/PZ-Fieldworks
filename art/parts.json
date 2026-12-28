@@ -1,0 +1,209 @@
+{
+  "PowerTiller": {
+    "counts": {
+      "Frame": 2884,
+      "Transport": 1136,
+      "Drive": 1740
+    },
+    "runs": [
+      [
+        "Drive",
+        766
+      ],
+      [
+        "Frame",
+        62
+      ],
+      [
+        "Transport",
+        228
+      ],
+      [
+        "Frame",
+        10
+      ],
+      [
+        "Transport",
+        228
+      ],
+      [
+        "Frame",
+        998
+      ],
+      [
+        "Drive",
+        974
+      ],
+      [
+        "Frame",
+        102
+      ],
+      [
+        "Transport",
+        340
+      ],
+      [
+        "Frame",
+        18
+      ],
+      [
+        "Transport",
+        340
+      ],
+      [
+        "Frame",
+        1694
+      ]
+    ]
+  },
+  "BagMower": {
+    "counts": {
+      "Frame": 4356,
+      "Front": 1464,
+      "Rear": 1464,
+      "Drive": 652
+    },
+    "runs": [
+      [
+        "Frame",
+        246
+      ],
+      [
+        "Front",
+        584
+      ],
+      [
+        "Frame",
+        12
+      ],
+      [
+        "Rear",
+        584
+      ],
+      [
+        "Frame",
+        18
+      ],
+      [
+        "Drive",
+        270
+      ],
+      [
+        "Frame",
+        1790
+      ],
+      [
+        "Front",
+        880
+      ],
+      [
+        "Frame",
+        24
+      ],
+      [
+        "Rear",
+        880
+      ],
+      [
+        "Frame",
+        42
+      ],
+      [
+        "Drive",
+        382
+      ],
+      [
+        "Frame",
+        2224
+      ]
+    ]
+  },
+  "WheelHoe": {
+    "counts": {
+      "Frame": 1160,
+      "Drive": 1032
+    },
+    "runs": [
+      [
+        "Drive",
+        488
+      ],
+      [
+        "Frame",
+        439
+      ],
+      [
+        "Drive",
+        544
+      ],
+      [
+        "Frame",
+        721
+      ]
+    ]
+  },
+  "BedRoller": {
+    "counts": {
+      "Frame": 1048,
+      "Drive": 7408
+    },
+    "runs": [
+      [
+        "Drive",
+        2960
+      ],
+      [
+        "Frame",
+        12
+      ],
+      [
+        "Drive",
+        688
+      ],
+      [
+        "Frame",
+        382
+      ],
+      [
+        "Drive",
+        2960
+      ],
+      [
+        "Frame",
+        24
+      ],
+      [
+        "Drive",
+        800
+      ],
+      [
+        "Frame",
+        630
+      ]
+    ]
+  },
+  "RowDibbler": {
+    "counts": {
+      "Frame": 896,
+      "Drive": 2572
+    },
+    "runs": [
+      [
+        "Drive",
+        1060
+      ],
+      [
+        "Frame",
+        308
+      ],
+      [
+        "Drive",
+        1512
+      ],
+      [
+        "Frame",
+        588
+      ]
+    ]
+  }
+}

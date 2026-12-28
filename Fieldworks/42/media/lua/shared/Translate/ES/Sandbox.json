@@ -1,0 +1,10 @@
+{
+    "Sandbox_Fieldworks": "Fieldworks",
+    "Sandbox_Fieldworks_BagSize": "Capacidad de la bolsa",
+    "Sandbox_Fieldworks_FuelMultiplier": "Consumo de combustible",
+    "Sandbox_Fieldworks_WearMultiplier": "Desgaste del equipo",
+    "Sandbox_Fieldworks_NoiseMultiplier": "Radio de ruido de las máquinas",
+    "Sandbox_Fieldworks_LootMultiplier": "Frecuencia de aparición de equipos",
+    "Sandbox_Fieldworks_MulchHours": "Duración del mantillo en horas",
+    "Sandbox_Fieldworks_HoseReach": "Alcance de la manguera en casillas"
+}

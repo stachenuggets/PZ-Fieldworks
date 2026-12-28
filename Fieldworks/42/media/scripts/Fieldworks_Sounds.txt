@@ -1,0 +1,81 @@
+module Base
+{
+    sound FW_PowerTillerStart
+    {
+        category = Object,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/FW_PowerTillerStart.wav,
+            distanceMin = 2,
+            distanceMax = 32,
+            volume = 0.56,
+        }
+    }
+    sound FW_PowerTillerRun
+    {
+        category = Object,
+        loop = true,
+        is3D = true,
+        clip
+        {
+            file = media/sound/FW_PowerTillerRun.wav,
+            distanceMin = 2,
+            distanceMax = 32,
+            volume = 0.56,
+        }
+    }
+    sound FW_PowerTillerStop
+    {
+        category = Object,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/FW_PowerTillerStop.wav,
+            distanceMin = 2,
+            distanceMax = 32,
+            volume = 0.56,
+        }
+    }
+    sound FW_BagMowerStart
+    {
+        category = Object,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/FW_BagMowerStart.wav,
+            distanceMin = 2,
+            distanceMax = 26,
+            volume = 0.56,
+        }
+    }
+    sound FW_BagMowerRun
+    {
+        category = Object,
+        loop = true,
+        is3D = true,
+        clip
+        {
+            file = media/sound/FW_BagMowerRun.wav,
+            distanceMin = 2,
+            distanceMax = 26,
+            volume = 0.56,
+        }
+    }
+    sound FW_BagMowerStop
+    {
+        category = Object,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/FW_BagMowerStop.wav,
+            distanceMin = 2,
+            distanceMax = 26,
+            volume = 0.56,
+        }
+    }
+}

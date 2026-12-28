@@ -1,0 +1,15 @@
+{
+    "Fieldworks.PowerTiller": "Power Tiller",
+    "Fieldworks.BagMower": "Bagging Mower",
+    "Fieldworks.WheelHoe": "Wheel Hoe",
+    "Fieldworks.BedRoller": "Seedbed Roller",
+    "Fieldworks.RowDibbler": "Single-Row Dibbler",
+    "Fieldworks.SprayLine": "Sprinkler Line",
+    "Fieldworks.MowerBlade": "Mower blade",
+    "Fieldworks.BluntBlade": "Dull mower blade",
+    "Fieldworks.TillerTines": "Tiller tine set",
+    "Fieldworks.WornTines": "Worn tiller tines",
+    "Fieldworks.LightCatcher": "Light grass bag",
+    "Fieldworks.CanvasCatcher": "Canvas grass bag",
+    "Fieldworks.ServiceKit": "Farm tool service kit"
+}

@@ -1,0 +1,44 @@
+module Base
+{
+    model FW_PowerTiller
+    {
+        mesh = WorldItems/FW_PowerTiller,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 0.125,
+    }
+
+    model FW_BagMower
+    {
+        mesh = WorldItems/FW_BagMower,
+        texture = WorldItems/FW_BagMower,
+        scale = 0.125,
+    }
+
+    model FW_WheelHoe
+    {
+        mesh = WorldItems/FW_WheelHoe,
+        texture = WorldItems/FW_WheelHoe,
+        scale = 0.125,
+    }
+
+    model FW_BedRoller
+    {
+        mesh = WorldItems/FW_BedRoller,
+        texture = WorldItems/FW_BedRoller,
+        scale = 0.125,
+    }
+
+    model FW_RowDibbler
+    {
+        mesh = WorldItems/FW_RowDibbler,
+        texture = WorldItems/FW_RowDibbler,
+        scale = 0.125,
+    }
+
+    model FW_SprayLine
+    {
+        mesh = WorldItems/FW_SprayLine,
+        texture = WorldItems/FW_SprayLine,
+        scale = 0.125,
+    }
+}

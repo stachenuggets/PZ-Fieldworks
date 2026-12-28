@@ -1,0 +1,36 @@
+FIELDWORKS    /    FARM EQUIPMENT    /    0.4.0
+Knox County • Build 42 • Offline prototype
+
+FIRST ROW
+Keep the tool and supplies in your main inventory. Right-click it on foot.
+Choose a preset or Draw a row. Drag between two plots or click each end.
+Presets turn with the Rotate Building key. Leave a walking lane beside the bed.
+A check marks work, a dash marks a gap and a cross marks a blocked stretch.
+The preview lists supplies and the first reason work cannot continue.
+
+Work five tiles at a time with the push tools, eight with the sprinkler.
+Row settings choose a walking side, spacing, second crop or water supply.
+Resume interrupted work with the same tool in this session. Recheck a
+partially watered line manually before starting another pass.
+
+THE FIRST BED
+Till outdoor dirt, roll each empty furrow once for a one-level planting
+bonus, then sow with loose seeds. The dibbler can alternate crops and leave
+one or two tiles between planting slots. Use the wheel hoe for loose weeds.
+Two grass tufts mulch one living crop for 72 hours at default settings.
+
+WATER
+Choose carried water or a nearby rain collector barrel. The feed hose can
+follow up to eight outdoor steps at default settings. Use unmixed clean
+or tainted water. Each whole dose adds up to ten points. A plant's safe
+maximum overrides your target. Set up the line again for each pass.
+
+SERVICE
+The mower spends 25 mL per cut and collects two grass tufts. Empty the
+16-tuft sack or fit the larger canvas bag. The tiller spends 40 mL per plot.
+Both machines use tank fuel first, then pure gasoline carried in inventory.
+Engines can attract zombies. Inspect wear, replace dull cutters or use a
+service kit. Drain and empty broken equipment before salvage.
+
+Craft under Farming or search barns, garages, garden stores and farm crates.
+Open Handbook.html for illustrated recipes and troubleshooting.

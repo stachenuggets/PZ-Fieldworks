@@ -1,0 +1,4 @@
+Pillow>=10
+numpy>=1.26
+lupa>=2.3
+assimp_py==1.2.0

@@ -1,0 +1,15 @@
+{
+    "Fieldworks.PowerTiller": "Motoazada",
+    "Fieldworks.BagMower": "Cortacésped con bolsa",
+    "Fieldworks.WheelHoe": "Azada de rueda",
+    "Fieldworks.BedRoller": "Rodillo de siembra",
+    "Fieldworks.RowDibbler": "Sembrador de una hilera",
+    "Fieldworks.SprayLine": "Línea de aspersores",
+    "Fieldworks.MowerBlade": "Cuchilla de cortacésped",
+    "Fieldworks.BluntBlade": "Cuchilla desafilada de cortacésped",
+    "Fieldworks.TillerTines": "Juego de cuchillas de motoazada",
+    "Fieldworks.WornTines": "Cuchillas de motoazada gastadas",
+    "Fieldworks.LightCatcher": "Bolsa ligera para hierba",
+    "Fieldworks.CanvasCatcher": "Bolsa de lona para hierba",
+    "Fieldworks.ServiceKit": "Kit de mantenimiento agrícola"
+}

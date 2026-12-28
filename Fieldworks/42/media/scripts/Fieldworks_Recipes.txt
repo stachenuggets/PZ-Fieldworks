@@ -1,0 +1,150 @@
+module Fieldworks
+{
+    imports { Base }
+
+    craftRecipe CraftFWPowerTiller
+    {
+        timedAction = Making,
+        time = 500,
+        SkillRequired = Mechanics:3,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Mechanics:18,
+        inputs
+        {
+            item 4 [Base.EngineParts],
+            item 1 [Base.GardenFork] flags[NoBrokenItems],
+            item 2 [Base.MetalPipe] flags[NoBrokenItems],
+            item 1 [Base.SheetMetal],
+            item 8 [Base.Screws],
+            item 2 [Base.Wire],
+            item 1 tags[base:wrench] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:screwdriver] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.PowerTiller,
+        }
+    }
+
+    craftRecipe CraftFWBagMower
+    {
+        timedAction = Making,
+        time = 450,
+        SkillRequired = Mechanics:2,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Mechanics:15,
+        inputs
+        {
+            item 3 [Base.EngineParts],
+            item 1 [Base.CircularSawblade],
+            item 1 [Base.MetalPipe] flags[NoBrokenItems],
+            item 1 [Base.SheetMetal],
+            item 1 [Base.Tarp],
+            item 6 [Base.Screws],
+            item 1 tags[base:wrench] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:screwdriver] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.BagMower,
+        }
+    }
+
+    craftRecipe CraftFWWheelHoe
+    {
+        timedAction = Making,
+        time = 220,
+        SkillRequired = Woodwork:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Woodwork:6,
+        inputs
+        {
+            item 1 [Base.GardenHoe] flags[NoBrokenItems],
+            item 1 [Base.Plank] flags[NoBrokenItems],
+            item 1 [Base.SmallSheetMetal],
+            item 1 [Base.Hinge],
+            item 4 [Base.Screws],
+            item 1 tags[base:saw] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:screwdriver] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.WheelHoe,
+        }
+    }
+
+    craftRecipe CraftFWBedRoller
+    {
+        timedAction = Making,
+        time = 320,
+        SkillRequired = Maintenance:2,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:10,
+        inputs
+        {
+            item 2 [Base.MetalPipe] flags[NoBrokenItems],
+            item 1 [Base.MetalBar] flags[NoBrokenItems],
+            item 2 [Base.SmallSheetMetal],
+            item 8 [Base.Wire],
+            item 4 [Base.Screws],
+            item 1 tags[base:pliers] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:screwdriver] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.BedRoller,
+        }
+    }
+
+    craftRecipe CraftFWRowDibbler
+    {
+        timedAction = Making,
+        time = 240,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 [Base.MetalPipe] flags[NoBrokenItems],
+            item 2 [Base.SmallSheetMetal],
+            item 1 [Base.Hinge],
+            item 8 [Base.Nails],
+            item 2 [Base.Wire],
+            item 1 tags[base:hammer] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:pliers] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.RowDibbler,
+        }
+    }
+
+    craftRecipe CraftFWSprayLine
+    {
+        timedAction = Making,
+        time = 300,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:8,
+        inputs
+        {
+            item 3 [Base.RubberHose],
+            item 2 [Base.MetalPipe] flags[NoBrokenItems],
+            item 2 [Base.ScrapMetal],
+            item 4 [Base.Wire],
+            item 2 [Base.DuctTape],
+            item 1 tags[base:pliers] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:wrench] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.SprayLine,
+        }
+    }
+}

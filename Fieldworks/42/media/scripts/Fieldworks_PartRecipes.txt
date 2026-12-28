@@ -1,0 +1,152 @@
+module Fieldworks
+{
+    imports { Base }
+
+    craftRecipe MakeFWMowerBlade
+    {
+        timedAction = Making,
+        time = 155,
+        SkillRequired = Maintenance:2,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 [Base.SmallSheetMetal],
+            item 1 [Base.ScrapMetal],
+            item 1 tags[base:hammer] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:file] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.MowerBlade,
+        }
+    }
+
+    craftRecipe MakeFWTillerTines
+    {
+        timedAction = Making,
+        time = 190,
+        SkillRequired = Maintenance:2,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:6,
+        inputs
+        {
+            item 1 [Base.MetalBar],
+            item 2 [Base.ScrapMetal],
+            item 3 [Base.Screws],
+            item 1 tags[base:hammer] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:file] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.TillerTines,
+        }
+    }
+
+    craftRecipe RestoreFWMowerBlade
+    {
+        timedAction = Making,
+        time = 85,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 1 [Fieldworks.BluntBlade],
+            item 1 [Base.ScrapMetal],
+            item 1 tags[base:file] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.MowerBlade,
+        }
+    }
+
+    craftRecipe RestoreFWTillerTines
+    {
+        timedAction = Making,
+        time = 105,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 1 [Fieldworks.WornTines],
+            item 1 [Base.ScrapMetal],
+            item 1 tags[base:hammer] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:file] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.TillerTines,
+        }
+    }
+
+    craftRecipe MakeFWLightCatcher
+    {
+        timedAction = Making,
+        time = 105,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 1 [Base.Sheet],
+            item 1 [Base.Wire],
+            item 1 [Base.Twine],
+            item 1 tags[base:scissors] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.LightCatcher,
+        }
+    }
+
+    craftRecipe MakeFWCanvasCatcher
+    {
+        timedAction = Making,
+        time = 160,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 1 [Base.Tarp],
+            item 2 [Base.Wire],
+            item 2 [Base.Twine],
+            item 1 tags[base:scissors] mode:keep flags[NoBrokenItems],
+            item 1 tags[base:pliers] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.CanvasCatcher,
+        }
+    }
+
+    craftRecipe MakeFWServiceKit
+    {
+        timedAction = Making,
+        time = 120,
+        SkillRequired = Maintenance:1,
+        Tags = AnySurfaceCraft,
+        category = Farming,
+        xpAward = Maintenance:3,
+        inputs
+        {
+            item 2 [Base.ScrapMetal],
+            item 3 [Base.Screws],
+            item 1 [Base.Wire],
+            item 1 tags[base:pliers] mode:keep flags[NoBrokenItems],
+        }
+        outputs
+        {
+            item 1 Fieldworks.ServiceKit,
+        }
+    }
+}

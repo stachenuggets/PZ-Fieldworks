@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.fbx binary
+*.blend binary
+*.png binary
+*.mp4 binary
+*.wav binary
+*.zip binary
+*.gif binary
+*.x binary
+*.html binary

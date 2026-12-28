@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>FW_PushBedRoller</m_Name>
+    <m_AnimName>Bob_FW_PushBedRoller</m_AnimName>
+    <m_Looped>true</m_Looped>
+    <m_BlendTime>0.12</m_BlendTime>
+    <m_BlendOutTime>0.16</m_BlendOutTime>
+    <m_SpeedScale>1.0</m_SpeedScale>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+    <m_Conditions x_name="b7768524-b102-4240-bf8a-bcf3e85be5d5">
+        <m_Name>PerformingAction</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>FW_PushBedRoller</m_Value>
+    </m_Conditions>
+    <m_SubStateBoneWeights>
+        <boneName>Dummy01</boneName>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Translation_Data</boneName>
+    </m_SubStateBoneWeights>
+</animNode>
