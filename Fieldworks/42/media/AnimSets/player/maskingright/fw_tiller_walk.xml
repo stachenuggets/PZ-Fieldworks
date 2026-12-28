@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+    <m_Name>fw_tiller_walk</m_Name>
+    <m_AnimName>Bob_FW_WalkPowerTiller</m_AnimName>
+    <m_deferredBoneAxis>Y</m_deferredBoneAxis>
+    <m_Priority>10</m_Priority>
+    <m_ConditionPriority>10</m_ConditionPriority>
+    <m_BlendTime>0.20</m_BlendTime>
+    <m_SpeedScale>1.00</m_SpeedScale>
+    <m_Conditions x_name="8420da37-0e2f-55e5-9a03-338667e35700">
+        <m_Name>RightHandMask</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>fw_tiller_holding</m_Value>
+    </m_Conditions>
+    <m_Conditions x_name="2d5cea1c-aad7-5253-bd03-a3d1d6561fa1">
+        <m_Name>ismoving</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>true</m_Value>
+    </m_Conditions>
+    <m_Conditions x_name="f8301748-c119-56a6-a44f-d4c4071fcdba">
+        <m_Name>sneaking</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>false</m_Value>
+    </m_Conditions>
+    <m_Transitions>
+        <m_Target>fw_tiller_holding</m_Target>
+        <m_blendInTime>0.2</m_blendInTime>
+        <m_blendOutTime>0.2</m_blendOutTime>
+    </m_Transitions>
+    <m_Transitions>
+        <m_Target>fw_tiller_sneak</m_Target>
+        <m_blendInTime>0.2</m_blendInTime>
+        <m_blendOutTime>0.2</m_blendOutTime>
+    </m_Transitions>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01</boneName>
+        <weight>1.00</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Pelvis</boneName>
+        <weight>1.00</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Spine</boneName>
+        <weight>1.00</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Spine1</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_L_Clavicle</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_R_Clavicle</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Prop1</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Prop2</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+</animNode>

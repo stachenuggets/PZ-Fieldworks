@@ -78,7 +78,8 @@ class Pose:
         return point
 
 
-def generate(kind,t):
+def generate(kind,t,carry=None):
+    """One pose. A carry stance keeps the hips upright for the game's own legs."""
     c=DRIVES[kind]
     lateral,_,height=GRIPS[kind]
     side_rail=kind in ("PowerTiller","WheelHoe")
@@ -86,6 +87,7 @@ def generate(kind,t):
     p=Pose()
     bone=p.bone
     beat=2*pi*t
+    if carry: c=c._replace(reach=carry.reach,travel=0,stagger=0,lift=0)
     push=profile(t,c)
     load=profile((t+.065)%1,c)
     lag=profile((t-.055)%1,c)
@@ -94,6 +96,7 @@ def generate(kind,t):
     tick=.006*sin(beat*3)**2 if kind=="RowDibbler" else 0
     press=.012*sin(beat)**2 if kind=="BedRoller" else 0
     rake=.009*sin(beat) if kind=="WheelHoe" else 0
+    if carry: chatter=tick=press=rake=0
     bone("Dummy01",None,V(),rx(-pi/2))
     # The root axis convention is different from the child pelvis.
     incline=c.lean-.07+.172*load+chatter
@@ -101,12 +104,18 @@ def generate(kind,t):
     z=.496-c.crouch-.012*bounce-press-tick
     centre=V((.010-.021*load,-.043+.084*load+rake,z))
     hip_axes=rz(yaw)@rx(-.06-.061*load)
+    if carry:
+        yaw=carry.sway*sin(beat)
+        centre,hip_axes=V((0,-.012,carry.hip)),I.copy()
     hip=bone('Bip01','Dummy01', centre, hip_axes@cols(Y,Z,X))
     # Dummy01's frame transform acts *after* solving in authoring coordinates.
     p.loc['Bip01']=p.world['Bip01'].copy()
     bone("Pelvis","Bip01",hip,hip_axes@cols(Z,X,Y))
     spine_axes=rz(.43*yaw)@rx(-incline*.78)
     torso_axes=rz(-.48*yaw)@rx(-incline)
+    if carry:
+        spine_axes=rx(-carry.spine)
+        torso_axes=rz(yaw)@rx(-carry.chest-carry.breath*sin(beat))
     spine=bone("Spine","Pelvis",hip+hip_axes@Z*.052,spine_axes@cols(Z,X,Y))
     chest=bone("Spine1","Spine",spine+spine_axes@Z*.1065,torso_axes@cols(Z,X,Y))
     neck_axes=rz(-.68*yaw)@rx(-.31-.18*lag)
@@ -124,6 +133,7 @@ def generate(kind,t):
     forward,axle_z,_ = AXLES[kind]
     theta=rotation(kind, c.travel*push+chatter,t)
     drive=rz(theta) if kind=="BagMower" else rx(theta)
+    if carry: drive=rx(2*pi*carry.turns*t)
     bone("Prop2","Bip01",handle+V((0,forward,axle_z-height))/METRES,drive)
     for side,sign in (("L",1),("R",-1)):
         def link(part,par,point,axes):
@@ -191,8 +201,8 @@ def matrix(m):
     return values([x for line in m.transposed() for x in line])+';;'
 
 
-def export(kind, poses):
-    clip="Bob_FW_Push"+kind
+def export(kind, poses, clip=None):
+    clip=clip or "Bob_FW_Push"+kind
     first=poses[0]
     lines=['xof 0303txt 0032','']
     put=lines.append

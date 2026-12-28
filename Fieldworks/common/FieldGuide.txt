@@ -5,6 +5,8 @@ FIRST ROW
 Keep the tool and supplies in your main inventory. Right-click it on foot.
 Choose a preset or Draw a row. Drag between two plots or click each end.
 Presets turn with the Rotate Building key. Leave a walking lane beside the bed.
+The Power Tiller needs both hands. Take hold of it, then walk it where you like.
+Plow an area works any rectangle, lane by lane. Put down parks it in front of you.
 A check marks work, a dash marks a gap and a cross marks a blocked stretch.
 The preview lists supplies and the first reason work cannot continue.
 

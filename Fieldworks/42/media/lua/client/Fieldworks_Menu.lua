@@ -1,5 +1,6 @@
 require "Fieldworks_Rows"
 require "Fieldworks_ServiceMenu"
+require "Fieldworks_Area"
 local F = Fieldworks
 local shortRows,longRows={1,3,5},{1,4,8}
 
@@ -133,13 +134,17 @@ end
 local function toolMenu(context,player,tool,kind)
     local menu=submenu(context,F.text(kind))
     if not F.owned(player,tool) then disabled(menu,F.text("OnFoot")) return end
+    if F.pushSpec(tool) then
+        if F.heldTool(player)==tool then menu:addOption(F.text("PutDown"),player,F.putDown,tool)
+        else menu:addOption(F.text("TakeHold"),player,F.takeHold,tool) end
+    end
     F.serviceMenu(menu,player,tool)
     if kind=="ChemicalInjector" then return injectorMenu(menu,player,tool) end
     local names,counts,keys
     if kind=="RowDibbler" then names,counts,keys=seeds(player) end
     local prefs=F.rowPrefs(player,kind,names)
     prefs.names=names
-    settings(menu,player,kind,prefs,keys)
+    if not F.pushSpec(tool) then settings(menu,player,kind,prefs,keys) end
     if kind=="BagMower" then
         local gear=F.gear(tool)
         if gear.future then return end
@@ -151,7 +156,9 @@ local function toolMenu(context,player,tool,kind)
     local ok,reason=F.gearReady(tool)
     if not ok then disabled(menu,F.rowReason(reason)) return end
     if F.rowBusy(player) then disabled(menu,F.text("Pending")) return end
-    if F.canResume(player,tool) then menu:addOption(F.text("Resume"),player,F.resumeRow,tool) end
+    if F.canResume(player,tool) then
+        menu:addOption(F.text(F.pushSpec(tool) and "ResumeArea" or "Resume"),player,F.resumeRow,tool)
+    end
     if kind=="SprayLine" and prefs.source=="barrel" then
         disabled(menu,F.text("Barrel"))
     elseif F.cost(kind) then
@@ -162,6 +169,7 @@ local function toolMenu(context,player,tool,kind)
         end
         disabled(menu,F.text(kind=="SprayLine" and "WaterRange" or "FuelRange",uses))
     end
+    if F.pushSpec(tool) then menu:addOption(F.text("PlowArea"),player,F.startArea,tool) return end
     if prefs.length and (kind~="RowDibbler" or prefs.seed) then
         local label=F.text("Repeat",prefs.length)
         if prefs.mulch then label=label.." · "..F.text("Mulch") end
@@ -207,6 +215,18 @@ Events.OnFillWorldObjectContextMenu.Add(function(num,context,objects,test)
     local player=getSpecificPlayer(num)
     if not player or player:isDead() or player:getVehicle() then return end
     local pipe,seen=nil,{}
+    local held,parked=F.heldTool(player),nil
+    for _,obj in ipairs(objects) do
+        local sq=obj:getSquare()
+        local _,item=F.groundTool(sq)
+        if item then parked={sq=sq,item=item} break end
+    end
+    if test and (held or parked) then return ISWorldObjectContextMenu.setTest() end
+    if held then toolMenu(context,player,held,F.kind(held)) end
+    if parked then
+        context:addOption(F.text("TakeHoldOf",parked.item:getDisplayName()),player,F.takeFromGround,
+            parked.sq,parked.item:getID())
+    end
     for _,obj in ipairs(objects) do
         local sq=obj:getSquare()
         if sq and not seen[sq] then

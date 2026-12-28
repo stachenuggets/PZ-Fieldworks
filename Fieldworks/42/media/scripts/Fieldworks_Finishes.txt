@@ -120,6 +120,204 @@ module Base
         texture = WorldItems/FW_RowDibbler_Rusty,
         scale = 1.0,
     }
+    model FW_Carry_PowerTiller
+    {
+        mesh = Static/FW_Carry_PowerTiller,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_Scuffed
+    {
+        mesh = Static/FW_Carry_PowerTiller,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_Rusty
+    {
+        mesh = Static/FW_Carry_PowerTiller,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_1
+    {
+        mesh = Static/FW_Carry_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_1_Scuffed
+    {
+        mesh = Static/FW_Carry_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_1_Rusty
+    {
+        mesh = Static/FW_Carry_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_1
+    {
+        mesh = Static/FW_Frame_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_1_Scuffed
+    {
+        mesh = Static/FW_Frame_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_1_Rusty
+    {
+        mesh = Static/FW_Frame_PowerTiller_1,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_2
+    {
+        mesh = Static/FW_Carry_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_2_Scuffed
+    {
+        mesh = Static/FW_Carry_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_2_Rusty
+    {
+        mesh = Static/FW_Carry_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_2
+    {
+        mesh = Static/FW_Frame_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_2_Scuffed
+    {
+        mesh = Static/FW_Frame_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_2_Rusty
+    {
+        mesh = Static/FW_Frame_PowerTiller_2,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_3
+    {
+        mesh = Static/FW_Carry_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_3_Scuffed
+    {
+        mesh = Static/FW_Carry_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_3_Rusty
+    {
+        mesh = Static/FW_Carry_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_3
+    {
+        mesh = Static/FW_Frame_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_3_Scuffed
+    {
+        mesh = Static/FW_Frame_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_3_Rusty
+    {
+        mesh = Static/FW_Frame_PowerTiller_3,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_4
+    {
+        mesh = Static/FW_Carry_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_4_Scuffed
+    {
+        mesh = Static/FW_Carry_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_4_Rusty
+    {
+        mesh = Static/FW_Carry_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_4
+    {
+        mesh = Static/FW_Frame_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_4_Scuffed
+    {
+        mesh = Static/FW_Frame_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_4_Rusty
+    {
+        mesh = Static/FW_Frame_PowerTiller_4,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_5
+    {
+        mesh = Static/FW_Carry_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_5_Scuffed
+    {
+        mesh = Static/FW_Carry_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Carry_PowerTiller_5_Rusty
+    {
+        mesh = Static/FW_Carry_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_5
+    {
+        mesh = Static/FW_Frame_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_5_Scuffed
+    {
+        mesh = Static/FW_Frame_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller_Scuffed,
+        scale = 1.0,
+    }
+    model FW_Frame_PowerTiller_5_Rusty
+    {
+        mesh = Static/FW_Frame_PowerTiller_5,
+        texture = WorldItems/FW_PowerTiller_Rusty,
+        scale = 1.0,
+    }
     model FW_Service_Mower_Scuffed
     {
         mesh = Static/FW_Service_Mower,

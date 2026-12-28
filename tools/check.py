@@ -95,7 +95,7 @@ def tests():
     compile_lua = LuaRuntime().eval('function(f) assert(loadfile(f)) end')
     for path in sorted(LUA.rglob("*.lua")):
         compile_lua(str(path))
-    suites = ["world","work","loot","client","plan","gear","resources","autoinject"]
+    suites = ["world","work","loot","client","plan","gear","resources","autoinject","push"]
     for suite in suites:
         lua = LuaRuntime()
         lua.execute(f'dofile("tests/{suite}.lua")')
@@ -110,7 +110,7 @@ if __name__=="__main__":
     if args.game:
         local_refs(args.game,crafts)
     import check_parts, check_markers, sounds, handbook, check_service, check_wheels
-    import check_kits, check_injector_motion
+    import check_kits, check_injector_motion, check_walk
     check_kits.verify(injector=True)
     check_injector_motion.verify()
     check_parts.verify(MEDIA, args.game)
@@ -119,6 +119,7 @@ if __name__=="__main__":
     if args.game: check_markers.native_client(args.game)
     sounds.verify()
     check_wheels.check_all()
+    check_walk.verify()
     for action in check_service.PARTS:
         check_service.verify(action)
     options=read(MEDIA/"sandbox-options.txt")

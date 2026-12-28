@@ -32,12 +32,12 @@ local function lineList(cursor,p)
     return lines
 end
 
-local function drawPanel(ui,cursor,p,right,bottom,maxWidth)
+local function drawPanel(ui,entries,right,bottom,maxWidth)
     local font,tm=UIFont.Small,getTextManager()
     local height=tm:getFontHeight(font)+3
     local width,lines=0,{}
     -- Wrap on spaces instead of cutting through translated characters.
-    for _,line in ipairs(lineList(cursor,p)) do
+    for _,line in ipairs(entries) do
         local current=""
         for word in string.gmatch(line,"%S+") do
             local text=current=="" and word or current.." "..word
@@ -61,6 +61,16 @@ local function drawPanel(ui,cursor,p,right,bottom,maxWidth)
             ui:drawText(line,x+10,y+7+(i-1)*height,.96,.94,.86,1,font)
         end
     end
+end
+
+function F.cursorPanel(num,ui,entries)
+    local left,top=getPlayerScreenLeft(num),getPlayerScreenTop(num)
+    local width,bottom=getPlayerScreenWidth(num),top+getPlayerScreenHeight(num)
+    local hotbar=getPlayerHotbar and getPlayerHotbar(num)
+    if hotbar and hotbar:isReallyVisible() and hotbar:getRight()>left+width-472 then
+        bottom=math.min(bottom,hotbar:getY())
+    end
+    drawPanel(ui,entries,left+width-ui:getAbsoluteX(),bottom-ui:getAbsoluteY(),math.min(width-48,440))
 end
 
 local colors={Ready={.31,.96,.52}, Skip={1,.72,.20}, Stop={1,.24,.12}}
@@ -178,12 +188,7 @@ Events.OnGameStart.Add(function()
                 if icon then ui:drawTextureScaled(icon,sx-ox,sy-oy,size,size,1,1,1,1) end
             end
         end
-        local bottom=top+height
-        local hotbar=getPlayerHotbar and getPlayerHotbar(num)
-        if hotbar and hotbar:isReallyVisible() and hotbar:getRight()>left+width-472 then
-            bottom=math.min(bottom,hotbar:getY())
-        end
-        drawPanel(ui,self,p,left+width-ox,bottom-oy,math.min(width-48,440))
+        F.cursorPanel(num,ui,lineList(self,p))
     end
 
     function Cursor:renderOpaqueObjectsInWorld(x,y,z,square)

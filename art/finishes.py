@@ -38,6 +38,10 @@ def bindings():
     for kind in TOOLS[:-1]:
         for tag in ('Drive','Held'):
             yield f'FW_{tag}_{kind}',kind,False
+    yield 'FW_Carry_PowerTiller','PowerTiller',True
+    for i in range(1,6):
+        yield f'FW_Carry_PowerTiller_{i}','PowerTiller',True
+        yield f'FW_Frame_PowerTiller_{i}','PowerTiller',True
     for service,kind in SERVICES.items():
         yield 'FW_Service_'+service,kind,False
     for kind in TOOLS[:2]:
@@ -57,4 +61,4 @@ if __name__=='__main__':
     for i,kind in enumerate(TOOLS):
         weather(kind,i+1988)
     (MEDIA/'scripts/Fieldworks_Finishes.txt').write_text(definitions(),encoding='utf8')
-    print("Painted 12 wear atlases and linked 124 held-model variants.")
+    print("Painted 12 wear atlases and linked 157 held-model variants.")

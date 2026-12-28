@@ -86,9 +86,15 @@ local function store(player,tool,g,edit)
     if not g or g.future then return false end
     local md=tool:getModData()
     local rev = edit and ((g.revision+1)%2147483647) or g.revision
+    -- B42 reads an item's own held model from this key. Clean uses the script's.
+    local pushed = F.push and F.push[g.kind]
+    local held = md.staticModel
+    if pushed then held = g.life<=300 and pushed.model.."_Rusty" or (g.life<=700 and pushed.model.."_Scuffed" or nil) end
     local changed = md.FWGearVersion~=schema or md.FWGearRevision~=rev or md.FWLife~=g.life
         or md.FWFuel~=g.fuel or md.FWEdge~=g.edge or md.FWCanvas~=g.canvas or md.FWClippings~=g.clippings
+        or md.staticModel~=held
     if not changed then return true end
+    md.staticModel = held
     md.FWGearVersion,md.FWGearRevision,md.FWLife = schema,rev,g.life
     md.FWFuel,md.FWEdge,md.FWCanvas,md.FWClippings=g.fuel,g.edge,g.canvas,g.clippings
     local mass=F.gearWeight(g)

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+    <m_Name>fw_tiller_sneak</m_Name>
+    <m_AnimName>Bob_FW_CrouchPowerTiller</m_AnimName>
+    <m_deferredBoneAxis>Y</m_deferredBoneAxis>
+    <m_Priority>10</m_Priority>
+    <m_ConditionPriority>10</m_ConditionPriority>
+    <m_BlendTime>0.20</m_BlendTime>
+    <m_SpeedScale>1.00</m_SpeedScale>
+    <m_Conditions x_name="481c39af-9c64-5c78-b23f-93b4831c83b9">
+        <m_Name>RightHandMask</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>fw_tiller_holding</m_Value>
+    </m_Conditions>
+    <m_Conditions x_name="ca874f36-610b-518d-9a3c-6e7a90f7c57a">
+        <m_Name>sneaking</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>true</m_Value>
+    </m_Conditions>
+    <m_Transitions>
+        <m_Target>fw_tiller_holding</m_Target>
+        <m_blendInTime>0.2</m_blendInTime>
+        <m_blendOutTime>0.2</m_blendOutTime>
+    </m_Transitions>
+    <m_Transitions>
+        <m_Target>fw_tiller_walk</m_Target>
+        <m_blendInTime>0.2</m_blendInTime>
+        <m_blendOutTime>0.2</m_blendOutTime>
+    </m_Transitions>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01</boneName>
+        <weight>1.00</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Pelvis</boneName>
+        <weight>1.00</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Spine</boneName>
+        <weight>1.00</weight>
+        <includeDescendants>false</includeDescendants>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Spine1</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_L_Clavicle</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_R_Clavicle</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Prop1</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+    <m_SubStateBoneWeights>
+        <boneName>Bip01_Prop2</boneName>
+        <weight>1.00</weight>
+    </m_SubStateBoneWeights>
+</animNode>

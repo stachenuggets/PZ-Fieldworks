@@ -10,7 +10,7 @@ module Base
             file = media/sound/FW_PowerTillerStart.wav,
             distanceMin = 2,
             distanceMax = 32,
-            volume = 0.56,
+            volume = 0.80,
         }
     }
     sound FW_PowerTillerRun
@@ -23,7 +23,7 @@ module Base
             file = media/sound/FW_PowerTillerRun.wav,
             distanceMin = 2,
             distanceMax = 32,
-            volume = 0.56,
+            volume = 0.80,
         }
     }
     sound FW_PowerTillerStop
@@ -36,7 +36,7 @@ module Base
             file = media/sound/FW_PowerTillerStop.wav,
             distanceMin = 2,
             distanceMax = 32,
-            volume = 0.56,
+            volume = 0.80,
         }
     }
     sound FW_BagMowerStart

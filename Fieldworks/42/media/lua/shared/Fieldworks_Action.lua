@@ -118,17 +118,21 @@ function ISFieldworksAction:perform()
     ISBaseTimedAction.perform(self)
 end
 
+function F.reportRow(player,token,ok,n,reason,indices)
+    if isServer() then
+        sendServerCommand(player,"Fieldworks","rowResult",{token=token,ok=ok,
+            worked=n or 0,reason=reason or "",indices=indices or "",id=player:getOnlineID()})
+    elseif F.rowResult then
+        F.rowResult(player,token,ok,n or 0,reason,indices)
+    end
+end
+
 function ISFieldworksAction:complete()
     if isClient() then return false end
     local ok,n,reason,indices=F.work(self.character,self.item,self.sq,self.direction,self.length,
         self.seedType,self.waterTarget,self.source,self.token,self.snapshot)
     if self.token and type(self.token)=="string" and #self.token<=64 and self.length~=0 then
-        if isServer() then
-            sendServerCommand(self.character,"Fieldworks","rowResult",{token=self.token,ok=ok,
-                worked=n or 0,reason=reason or "",indices=indices or "",id=self.character:getOnlineID()})
-        elseif F.rowResult then
-            F.rowResult(self.character,self.token,ok,n or 0,reason,indices)
-        end
+        F.reportRow(self.character,self.token,ok,n,reason,indices)
     end
     return ok
 end

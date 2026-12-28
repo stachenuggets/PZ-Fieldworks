@@ -8,6 +8,10 @@ module Fieldworks
         ItemType = base:normal,
         Weight = 9.0,
         Icon = FW_PowerTiller,
+        Tags = base:heavyitem,
+        RequiresEquippedBothHands = true,
+        StaticModel = FW_Carry_PowerTiller,
+        ReplaceInPrimaryHand = FW_Carry_PowerTiller fw_tiller_holding,
         WorldStaticModel = FW_PowerTiller,
         Tooltip = Tooltip_FW_PowerTiller,
     }

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+    <m_Name>FW_TillWalk</m_Name>
+    <m_AnimName>Bob_Walk</m_AnimName>
+    <m_ConditionPriority>20</m_ConditionPriority>
+    <m_BlendTime>0.20</m_BlendTime>
+    <m_SpeedScale>0.50</m_SpeedScale>
+    <m_Conditions x_name="da307e8f-4438-5077-9f5b-36efd5d18677">
+        <m_Name>FWTilling</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>true</m_Value>
+    </m_Conditions>
+    <m_Conditions x_name="67c072c2-1556-59aa-af4d-5090f961d02f">
+        <m_Name>isTurningAround</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>false</m_Value>
+    </m_Conditions>
+    <m_Events x_name="7a47b8a0-70cb-5e78-9abb-e0694224888c">
+        <m_EventName>Footstep</m_EventName>
+        <m_TimePc>0.2</m_TimePc>
+        <m_ParameterValue>walk</m_ParameterValue>
+    </m_Events>
+    <m_Events x_name="c49ae643-9adf-5977-80f4-0a4b8e0cef96">
+        <m_EventName>Footstep</m_EventName>
+        <m_TimePc>0.65</m_TimePc>
+        <m_ParameterValue>walk</m_ParameterValue>
+    </m_Events>
+</animNode>

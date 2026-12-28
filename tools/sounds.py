@@ -48,7 +48,7 @@ def script():
             file = media/sound/{name}.wav,
             distanceMin = 2,
             distanceMax = {32 if tool=='PowerTiller' else 26},
-            volume = 0.56,
+            volume = {'0.80' if tool=='PowerTiller' else '0.56'},
         }}
     }}""")
     return '\n'.join(rows+['}',''])

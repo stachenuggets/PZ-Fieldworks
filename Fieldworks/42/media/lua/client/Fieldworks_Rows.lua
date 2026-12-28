@@ -1,5 +1,6 @@
 require "Fieldworks_Action"
 require "Fieldworks_Plan"
+require "Fieldworks_Till"
 local F = Fieldworks
 
 -- Only a server result (or the local authority in SP) can complete a plot.
@@ -62,8 +63,15 @@ function F.rowCancelled(action)
         local token=s.tokens[i]
         if token then s.pending[token]=nil end
     end
-    s.interrupted="Cancelled"
+    s.interrupted=action.reason or "Cancelled"
     finish(player,s)
+end
+
+-- Reasons that end a walk early. A plot that merely changed is skipped.
+local halts={NoFuel=true,Dull=true,Broken=true,Path=true,Unavailable=true}
+function F.rowFailure(player)
+    local s=session(player)
+    return s and halts[s.failure] and s.failure or nil
 end
 
 function F.rowBusy(player)
@@ -152,9 +160,49 @@ function F.queueRow(player,item,first,direction,length,cfg,resume)
     return true
 end
 
+-- One session and one walk for a whole field, however many lanes it takes.
+function F.queueArea(player,item,area)
+    if F.rowBusy(player) then HaloTextHelper.addText(player,F.text("Pending")) return false end
+    if not F.owned(player,item) then return false end
+    local ready,reason=F.gearReady(item)
+    if not ready then HaloTextHelper.addText(player,F.rowReason(reason)) return false end
+    local plan=F.planArea(player,item,area.x1,area.y1,area.x2,area.y2,area.z)
+    if plan.count==0 then HaloTextHelper.addText(player,F.text("NoArea")) return false end
+    local now=getTimestampMs()
+    local s={owner=player,id=item:getID(),kind=F.kind(item),done={},worked=0,area=area,length=plan.count,
+        busy=true,pending={},tokens={},lastUpdate=now}
+    local index=0
+    for _,run in ipairs(plan.runs) do
+        for _,step in ipairs(run.steps) do
+            index,sequence=index+1,sequence+1
+            step.token=tostring(now).."-"..tostring(sequence)
+            s.pending[step.token],s.tokens[index]=index,step.token
+        end
+    end
+    sessions[player:getPlayerNum()]=s
+    local job=ISFieldworksTill:new(player,item,plan.runs)
+    if F.heldTool(player)~=item and not ISTimedActionQueue.add(ISEquipHeavyItem:new(player,item)) then
+        job:forceCancel()
+        return false
+    end
+    if not ISTimedActionQueue.add(job) then job:forceCancel() return false end
+    return true
+end
+
+-- A plot that could not be reached or changed since planning. The rest goes on.
+function F.rowSkip(player,token,reason)
+    local s=session(player)
+    if not s or not s.pending[token] then return end
+    s.pending[token]=nil
+    s.short=s.short or reason
+    finish(player,s)
+end
+
 function F.resumeRow(player,item)
     if not F.canResume(player,item) then return false end
     local s=session(player)
+    -- Finished plots are furrows now, so a fresh plan leaves them out.
+    if s.area then return F.queueArea(player,item,s.area) end
     local first=getCell():getGridSquare(s.x,s.y,s.z)
     if not first then HaloTextHelper.addText(player,F.rowReason("Unavailable")) return false end
     return F.queueRow(player,item,first,s.direction,s.length,s.cfg,s)

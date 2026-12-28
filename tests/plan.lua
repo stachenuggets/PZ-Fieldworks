@@ -1,6 +1,9 @@
 -- Standalone mock farm. Run from the project root in a clean Lua 5.1 VM.
 package.path = "Fieldworks/42/media/lua/shared/?.lua;Fieldworks/42/media/lua/client/?.lua;"..package.path
 package.loaded.Fieldworks_Action=true
+package.loaded["TimedActions/ISBaseTimedAction"]=true
+ISBaseTimedAction={derive=function() return {} end}
+Events={OnPlayerUpdate={Add=function() end}}
 local messages,jobs={},{}
 function isClient() return false end
 function isServer() return true end

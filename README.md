@@ -29,6 +29,12 @@ Turn a patch of Kentucky dirt into a working garden. Mow the grass for mulch, ro
 
 ### Added on top of v0.5.0
 
+- **Walking push (Power Tiller first).** The tiller is a two-handed item you take hold of, walk around and put down on the ground. Upper body, frame and tines come from our own clips; the legs are the game's own walk. The owner has tried taking hold, pushing and parking in game. The other four pushed tools still use the older push-on-the-spot action until this one is approved.
+  - `art/walk.py` (Blender) builds the clips, the one-piece held model `FW_Carry_PowerTiller`, the pose rules in `AnimSets/player/maskingright` and the slower `movement/FW_TillWalk`. Do not edit those outputs by hand.
+  - `Fieldworks_Push.lua` holds taking and parking, `Fieldworks_Till.lua` the walk, `Fieldworks_TillServer.lua` the multiplayer request.
+  - **No row drawing for the tiller.** The player marks a rectangle of any size with **Plow an area** and the character works it in back-and-forth lanes (`Fieldworks_Area.lua`), going around obstacles and growing crops. **Continue plowing** finishes an interrupted area.
+  - The transport wheels roll by swapping six wheel-position meshes (`FW_Carry_PowerTiller_1..5`, `FW_Frame_PowerTiller_1..5`), because B42 cannot turn part of a held model.
+
 | Change | Where |
 | --- | --- |
 | Aphid treatment (`@aphids`, `Base.GardeningSprayAphids`, `cureAphids`). Vanilla tracks aphids separately from flies, so v0.5.0 could not treat them. | `Fieldworks_Injector.lua`, `Fieldworks_World.lua`, `Fieldworks_Menu.lua` |
@@ -71,8 +77,8 @@ The download includes an illustrated handbook at `Fieldworks/common/Handbook.htm
 
 **Start with a five-tile strip of bare outdoor dirt.** Leave a walking lane alongside it. Keep equipment, loose seeds and supplies in your main inventory.
 
-1. **Till.** Right-click the Power Tiller and choose **Draw a row**. Drag from the first plot to the last, or click each end. For a preset length, use your **Rotate Building** key to turn the row. Five successful plots cost 200 mL of gasoline at default settings. Without fuel, run the Seedbed Roller over bare dirt instead. It is slower and quiet.
-2. **Roll.** Run the Seedbed Roller over the empty furrows. Each prepared furrow gives the next dibbler planting one extra effective Farming level, capped at ten.
+1. **Till.** Right-click the Power Tiller, on the ground or in your inventory, and **take hold** of it. Then right-click and choose **Plow an area**. Click two opposite corners or drag across the ground, as large as you like. You walk behind the tiller, lane after lane, until it is done. Moving stops it and **Continue plowing** picks up what is left. Fuel cans in your inventory are used once the tank is empty; **Put down** parks it in front of you. Five successful plots cost 200 mL of gasoline at default settings. Without fuel, run the Seedbed Roller over bare dirt instead. It is slower and quiet.
+2. **Roll.** Run the Seedbed Roller over the empty furrows. With this and the other row tools, choose **Draw a row** and drag from the first plot to the last, or pick a preset length and turn it with your **Rotate Building** key. Each prepared furrow gives the next dibbler planting one extra effective Farming level, capped at ten.
 3. **Sow.** Select loose seeds with the Single-Row Dibbler. Try **Row settings → Seed spacing → Every 2 tiles** and choose an alternate crop. A clear five-tile row uses two of the first seed and one of the second.
 
    | Plot | 1 | 2 | 3 | 4 | 5 |

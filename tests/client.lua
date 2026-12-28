@@ -25,9 +25,13 @@ end
 function instanceof(it, class) return it.class == class end
 local hooks = {}
 Events = {
-    OnGameStart = {Add=function(fn) hooks.start = fn end},
+    OnGameStart = {Add=function(fn)
+        local before=hooks.start
+        hooks.start=function() if before then before() end fn() end
+    end},
     OnFillInventoryObjectContextMenu = {Add=function(fn) hooks.fill = fn end},
     OnFillWorldObjectContextMenu = {Add=function(fn) hooks.pipe = fn end},
+    OnPlayerUpdate = {Add=function(fn) hooks.pose = fn end},
 }
 local function derive(base, name) return setmetatable({Type=name}, {__index=base}) end
 if not ISBaseTimedAction then
@@ -109,6 +113,9 @@ function getCell() return cell end
 function getSpecificPlayer(num) assert(num==1) return player end
 function player:getPlayerNum() return 1 end
 function player:getInventory() return inv end
+function player:getPrimaryHandItem() end
+function player:getSecondaryHandItem() end
+function square:getWorldObjects() return nil end
 function player:getCurrentSquare() return here end
 function player:getUsername() return "Planner" end
 function player:getModData() self.data=self.data or {} return self.data end
