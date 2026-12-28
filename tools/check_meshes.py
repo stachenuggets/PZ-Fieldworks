@@ -1,4 +1,4 @@
-"""Verify the six shipped world items without running the exporter or the game.
+"""Verify all shipped world items without running the exporter or the game.
 
 From the project root:
     blender -b --factory-startup --python-exit-code 1 -P tools/check_meshes.py
@@ -19,6 +19,7 @@ SIZES = {
     "FW_BedRoller": (0.72, 1.31, 1.03),
     "FW_RowDibbler": (0.43, 1.54, 1.12),
     "FW_WheelHoe": (0.56, 1.62, 1.01),
+    "FW_ChemicalInjector": (.798,.637,.493),
     "FW_SprayLine": (0.76, 0.52, 0.56),
 }
 
@@ -75,14 +76,23 @@ def check_atlas(mesh, path):
     pixels = np.empty(len(image.pixels), dtype=np.float32)
     image.pixels.foreach_get(pixels)
     rgb = pixels.reshape(h, w, 4)[:, :, :3]
-    check(np.all(rgb[:, -1].sum(axis=1) > rgb[:, 0].sum(axis=1)),
-          "missing horizontal shading ramp")
+
 
     check(len(mesh.uv_layers) == 1, "expected one UV layer")
     uv = np.array([loop.uv[:] for loop in mesh.uv_layers.active.data]).reshape(-1, 3, 2)
     check(((uv > 0) & (uv < 1)).all(), "UV outside the atlas interior")
     a, b = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]
     check((abs(a[:, 0]*b[:, 1] - a[:, 1]*b[:, 0]) > 1e-10).all(), "collapsed UV triangle")
+    if path.stem=="FW_ChemicalInjector":
+        check((w,h)==(1024,1024),"CI-4 atlas size")
+        coords=np.floor(uv*[8,-8]+[0,8]).astype(int)
+        tiles=coords[:,:,1]*8+coords[:,:,0]
+        tiles[(tiles>=24)&(tiles<=28)]=24
+        check((tiles==tiles[:,:1]).all(),"triangle crosses injector decal")
+        check({16,17,18,19,20,24}<=set(tiles.flatten()),"missing jug labels or dial")
+        return w,h,len(np.unique(tiles))
+    check(np.all(rgb[:, -1].sum(axis=1) > rgb[:, 0].sum(axis=1)),
+          "missing horizontal shading ramp")
     # Recover the palette bands from actual pixels to catch texture mix-ups
     # and triangles sampling across two colours, without reading build metadata.
     jumps = np.any(rgb[1:] != rgb[:-1], axis=(1, 2))

@@ -78,5 +78,21 @@
     "IGUI_Fieldworks_Reason_Done": "Ya se ha trabajado",
     "IGUI_Fieldworks_Reason_Past": "Tras el obstáculo",
     "IGUI_Fieldworks_Reason_Busy": "Parcela en uso",
-    "IGUI_Fieldworks_UnknownResult": "Sin confirmación. Revisa las parcelas antes de volver a intentarlo."
+    "IGUI_Fieldworks_UnknownResult": "Sin confirmación. Revisa las parcelas antes de volver a intentarlo.",
+    "IGUI_Fieldworks_ChemicalInjector": "Conectar inyector químico",
+    "IGUI_Fieldworks_PipeHint": "Elige un tubo metálico del suelo. Coloca los tubos contiguos junto a los cultivos.",
+    "IGUI_Fieldworks_ResumePipe": "Reintentar tratamiento interrumpido",
+    "IGUI_Fieldworks_PipeCount": "Tramos conectados · %1",
+    "IGUI_Fieldworks_TankLabel": "%1 · Dosis disponibles %2",
+    "IGUI_Fieldworks_ApplyTreatment": "%1 · Cultivos a tratar %2",
+    "IGUI_Fieldworks_DoseCount": "Dosis previstas · %1 de %2 disponibles",
+    "IGUI_Fieldworks_Fertilizer": "1 Rojo · Abono ecológico",
+    "IGUI_Fieldworks_Mildew": "2 Amarillo · Aerosol fungicida",
+    "IGUI_Fieldworks_Insecticide": "3 Azul · Aerosol insecticida contra moscas",
+    "IGUI_Fieldworks_Slugs": "4 Verde · Repelente de babosas",
+    "IGUI_Fieldworks_Treated": "%1 tratados · %2 omitidos",
+    "IGUI_Fieldworks_Reason_Pipe": "Se necesita un tubo metálico intacto en el suelo",
+    "IGUI_Fieldworks_Reason_NoTreatment": "No quedan dosis en el inventario principal",
+    "IGUI_Fieldworks_Reason_Healthy": "Sin plagas ni enfermedades de este tipo",
+    "IGUI_Fieldworks_Reason_Fertilized": "Ya tiene abono o compost"
 }

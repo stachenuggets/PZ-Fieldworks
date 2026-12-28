@@ -141,6 +141,7 @@ assert(F.inspect("WheelHoe", preview, player))
 data.waterLvl = 100
 valid, cause = F.inspect("SprayLine", preview, player)
 assert(not valid and cause == "Wet")
+assert(F.inspect("ChemicalInjector",preview,player))
 assert(clientPlant.saves == 0 and #preview.objects == 3)
 
 client = false
@@ -243,10 +244,31 @@ reject("SprayLine", sq, "Wet")
 plant.waterLvl, plant.waterNeededMax = 95, nil
 assert(F.apply("SprayLine", sq, player) and plant.waterLvl == 100)
 reject("SprayLine", sq, "Wet")
+-- Wet plants can still need treatment. Never treat an unknown, healthy,
+-- already fertilized or incompatible plant, or change its saved revision.
+local function untreated(mode,cause)
+    local md,saves=plant.obj.data,plant.saves
+    local revision=md.FWPlotRevision
+    local changed,reason=F.apply("ChemicalInjector",sq,player,{},mode)
+    assert(not changed and reason==cause and md.FWPlotRevision==revision and plant.saves==saves)
+end
+untreated("@other","NoTreatment")
+untreated("@slugs","Unavailable")
+plant.mildewLvl=0
+untreated("@mildew","Healthy")
+plant.fliesLvl=0/0
+untreated("@insecticide","Unavailable")
+plant.fertilizer=2
+untreated("@fertilizer","Fertilized")
+plant.obj.data.FWPlotVersion=2
+untreated("@fertilizer","Unavailable")
+plant.obj.data.FWPlotVersion=1
 plant.dead = true
 reject("SprayLine", sq, "Crop")
+reject("ChemicalInjector",sq,"Crop")
 plant.obj = nil
 reject("SprayLine", sq, "Unavailable")
+reject("ChemicalInjector",sq,"Unavailable")
 
 local plain = square()
 system:plow(plain)

@@ -15,7 +15,7 @@ local function finish(player,s)
     for _ in pairs(s.pending) do return end
     s.busy=false
     s.resumable=s.worked<s.length and (s.interrupted or s.short or s.failure) and not s.sprayed
-    local message=F.text("Finished",s.worked,s.length-s.worked)
+    local message=F.text(s.kind=="ChemicalInjector" and "Treated" or "Finished",s.worked,s.length-s.worked)
     local reason=s.interrupted or s.failure or s.short or s.gap
     if reason then message=message.."  ·  "..F.rowReason(reason) end
     HaloTextHelper.addText(player,message)
@@ -35,8 +35,8 @@ function F.rowResult(player,token,ok,worked,reason,indices)
     s.pending[token]=nil
     s.lastUpdate=getTimestampMs()
     if ok and worked>0 then
-        if s.kind=="SprayLine" then
-            -- The line is a single transaction. Never replay a partial dose.
+        if s.kind=="SprayLine" or s.kind=="ChemicalInjector" then
+            -- One transaction for every outlet. Never replay a partial dose.
             s.sprayed=true
             for digit in string.gmatch(indices or "", "[1-8]") do
                 local n=tonumber(digit)
@@ -102,8 +102,14 @@ function F.queueRow(player,item,first,direction,length,cfg,resume)
         HaloTextHelper.addText(player,issue and F.rowReason(issue) or F.text("NoRow"))
         return false
     end
-    cfg.length=length
-    F.rememberRow(player,kind,cfg)
+    if kind=="ChemicalInjector" then
+        -- The queue needs the crop count for its summary. The action itself
+        -- always addresses just one connection, with no direction or row.
+        direction,length=1,plan.length
+    else
+        cfg.length=length
+        F.rememberRow(player,kind,cfg)
+    end
     s.x,s.y,s.z=first:getX(),first:getY(),first:getZ()
     s.direction,s.length,s.cfg=direction,length,cfg
     s.busy,s.pending,s.resumable=true,{},false
@@ -123,7 +129,9 @@ function F.queueRow(player,item,first,direction,length,cfg,resume)
         jobs[#jobs+1]=ISFieldworksAction:new(player,item,sq,direction,len,seed,cfg.target,cfg.source,token)
         here=spot
     end
-    if kind=="SprayLine" then
+    if kind=="ChemicalInjector" then
+        push(first,plan.sourceSpot,1,1,cfg.treatment)
+    elseif kind=="SprayLine" then
         push(first,plan.sourceSpot,1,length,"")
     else
         for _,step in ipairs(plan.steps) do push(step.sq,step.spot,step.index,1,step.seed) end

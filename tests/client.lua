@@ -27,6 +27,7 @@ local hooks = {}
 Events = {
     OnGameStart = {Add=function(fn) hooks.start = fn end},
     OnFillInventoryObjectContextMenu = {Add=function(fn) hooks.fill = fn end},
+    OnFillWorldObjectContextMenu = {Add=function(fn) hooks.pipe = fn end},
 }
 local function derive(base, name) return setmetatable({Type=name}, {__index=base}) end
 if not ISBaseTimedAction then
@@ -239,7 +240,12 @@ local action=queue[1]
 
 local function exercise(job,kind)
     local animName,hand,drive,sound,motor
-    if kind then
+    if kind=="ChemicalInjector" then
+        animName,sound="FW_ConnectInjector",F.types[kind].sound
+        local suffix=F.gear(job.item).finish
+        suffix=suffix=="Clean" and "" or "_"..suffix
+        hand,drive="FW_Service_Connector"..suffix,"FW_Service_Selector"..suffix
+    elseif kind then
         motor=F.types[kind].fuel~=nil
         sound=motor and "FW_"..kind.."Run" or F.types[kind].sound
         animName,hand,drive="FW_Push"..kind,"FW_Held_"..kind,"FW_Drive_"..kind
@@ -332,6 +338,105 @@ player.instant=true
 assert(job:getDuration()==1)
 player.instant=false
 
+-- The treatment cursor follows actual pipe branches. It never treats the
+-- three plots between the operator and the farthest branch as a straight row.
+do
+    local injector=add("Fieldworks.ChemicalInjector")
+    local function treatmentMenu() return options(injector) end
+    local disabled=treatmentMenu()
+    assert(entry(disabled,"PipeHint").notAvailable and entry(disabled,"TankLabel Mildew 0").notAvailable)
+    local pipe=add("Base.MetalPipe")
+    function pipe:getCondition() return 10 end
+    local function obj(sq)
+        return {getSquare=function() return sq end,getItem=function() return pipe end}
+    end
+    function square:getWorldObjects()
+        if self~=first and self~=gap then return nil end
+        return {size=function() return 1 end,get=function() return obj(self) end}
+    end
+    local target=F.target
+    local side=cell:getGridSquare(13,26,0)
+    function F.target(kind,sq)
+        if kind~="ChemicalInjector" then return target(kind,sq) end
+        if sq~=last and sq~=side then return end
+        local crop={mildewLvl=5,fliesLvl=1,slugsLvl=2,fertilizer=0,typeOfSeed="Carrots"}
+        return {plant=crop,object={getModData=function() return {} end}}
+    end
+    local bottle=add("Base.GardeningSprayMilk")
+    local doses=1
+    function bottle:getCurrentUses() return doses end
+    for _,key in ipairs({"@slugs","@fertilizer","@insecticide"}) do
+        local it=add(F.treatments[key].item)
+        function it:getCurrentUses() return 2 end
+    end
+    for _,label in ipairs({"Slugs","Fertilizer","Insecticide"}) do
+        entry(treatmentMenu(),"TankLabel "..label.." 2").click()
+        assert(cell.drag:isValid(first) and cell.drag.preview.count==2)
+    end
+    entry(treatmentMenu(),"TankLabel Mildew 1").click()
+    cursor=cell.drag
+    assert(not cursor:isValid(last) and cursor.preview.block=="Pipe")
+    drawing,icons,lines={},{},{}
+    cursor:render(14,25,0,last)
+    cursor:drawPrompt(1,ui)
+    assert(#icons==1 and icons[1]:find("Stop") and lines.Reason_Pipe)
+    assert(cursor:isValid(first) and cursor.preview.count==1 and cursor.preview.short=="NoTreatment")
+    drawing,icons,lines={},{},{}
+    cursor:render(14,27,0,first)
+    cursor:drawPrompt(1,ui)
+    assert(#drawing==4 and drawing[3].x==13 and drawing[3].y==26)
+    assert(drawing[4].x==14 and drawing[4].y==25)
+    assert(#icons==2 and icons[1]:find("Ready") and icons[2]:find("Skip"))
+    assert(lines["DoseCount 1 1"] and lines["PipeCount 2"])
+    local prior=#queue
+    doses=0
+    cursor:create(14,27,0)
+    assert(#queue==prior and cell.drag==cursor)
+    doses=2
+    cursor:tryBuild(14,27,0)
+    local batch=queue[#queue]
+    assert(not cell.drag and batch.item==injector and batch.seedType=="@mildew")
+    assert(batch.direction==1 and batch.length==1 and batch.maxTime==145)
+    assert(batch.source=="carry" and batch.waterTarget==0 and batch.snapshot:find("@mildew"))
+    local rebuilt=ISFieldworksAction:new(player,injector,first,1,1,"@mildew",0,"carry",batch.token,batch.snapshot)
+    assert(rebuilt.snapshot==batch.snapshot and rebuilt:isValid())
+    assert(not ISFieldworksAction:new(player,injector,first,1,1,"@bogus"):isValid())
+    exercise(batch,"ChemicalInjector")
+    -- Click a pipe directly. Only the selected treatment is queued and
+    -- cancellation restores both model slots, including worn finishes.
+    ISWorldObjectContextMenu={setTest=function() return "found" end}
+    local world=ISContextMenu:getNew()
+    hooks.pipe(1,world,{obj(last)},false)
+    assert(#world==0 and hooks.pipe(1,world,{obj(first)},true)=="found")
+    hooks.pipe(1,world,{obj(first)},false)
+    local actions=entry(world,"ChemicalInjector").child
+    entry(actions,"ApplyTreatment Slugs 2").click()
+    local treatment=queue[#queue]
+    assert(treatment.item==injector and treatment.seedType=="@slugs" and treatment.sq==first)
+    injector.data.FWLife=200
+    exercise(treatment,"ChemicalInjector")
+    -- A direct world-menu action supplies the identical one-inlet contract
+    -- on completion, even when a client reconstructed the action earlier.
+    local previous=F.work
+    entry(actions,"ApplyTreatment Fertilizer 2").click()
+    local direct=queue[#queue]
+    local calls=0
+    function F.work(who,item,sq,dir,len,mode,targetLevel,source,token,snapshot)
+        assert(who==player and item==injector and sq==first and dir==1 and len==1)
+        assert(mode=="@fertilizer" and targetLevel==0 and source=="carry" and token==direct.token)
+        assert(snapshot==F.injectPlan(player,first,mode,injector).snapshot)
+        calls=calls+1
+        return true,2,nil,"12"
+    end
+    assert(not direct:complete() and calls==0)
+    mp=false
+    assert(direct:complete() and calls==1 and not F.rowBusy(player))
+    mp=true
+    assert(not F.canResume(player,injector))
+    F.work=previous
+    F.target=target
+end
+
 mower.data.FWClippings=F.capacity-2
 entry(options(mower),"Row 5").click()
 cursor=cell.drag
@@ -423,4 +528,4 @@ if DoTileBuilding then
         queue[#queue]:forceCancel()
     end
 end
-print("Client menu, keyboard, drag, two-click, overlay, seven paired animations, powered audio and cancellation passed")
+print("Client menus, pipe network, keyboard, drag, two-click, overlay, eight animations, audio and cancellation passed")

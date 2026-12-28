@@ -353,4 +353,27 @@ assert(first.seed == fresh and #log.removed == 1 and log.removed[1] == fresh)
 assert(corn.container == inv and seed.container == inv and not fresh.container)
 assert(F.supply(player, "RowDibbler", chosen, true) == 0)
 reject(tool, first, 3, 1, chosen)
+
+-- A connector is a fixed-size, server-resolved batch, never a client row.
+reset("ChemicalInjector")
+assert(F.validRequest("ChemicalInjector",1,1))
+assert(F.supply(player,"ChemicalInjector","@unknown",true)==0)
+local remedy=carry("Base.Fertilizer")
+function remedy:getCurrentUses() return self.uses end
+remedy.uses=0
+assert(not F.supply(player,"ChemicalInjector","@fertilizer"))
+remedy.uses=3
+remedy.container={}
+assert(F.supply(player,"ChemicalInjector","@fertilizer",true)==0)
+remedy.container=inv
+assert(F.supply(player,"ChemicalInjector","@fertilizer",true)==3)
+reject(tool,first,2,1,"@fertilizer",0,"carry","bad-direction","fake")
+reject(tool,first,1,8,"@fertilizer",0,"carry","bad-length","fake")
+reject(tool,first,1,1,"@fertilizer",70,"carry","water-target","fake")
+reject(tool,first,1,1,"@fertilizer",0,"barrel","wrong-source","fake")
+reject(tool,first,1,1,"@fertilizer",0,"carry",nil,"fake")
+reject(tool,first,1,1,"@fertilizer",0,"carry","no-snapshot")
+reject(tool,first,1,1,"@unknown",0,"carry","unknown","fake")
+reject(tool,grid[4][0],1,1,"@fertilizer",0,"carry","far","fake")
+assert(remedy.uses==3 and not tool.data.FWLife)
 print("Work request, resource and completion checks passed")

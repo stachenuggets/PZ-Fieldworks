@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>FW_ConnectInjector</m_Name>
+    <m_AnimName>Bob_FW_ConnectInjector</m_AnimName>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.10</m_BlendTime>
+    <m_BlendOutTime>0.14</m_BlendOutTime>
+    <m_SpeedScale>1.0</m_SpeedScale>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+    <m_Conditions x_name="f5b645a6-d63d-55f9-9aac-0b341a7ec6df">
+        <m_Name>PerformingAction</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>FW_ConnectInjector</m_Value>
+    </m_Conditions>
+    <m_SubStateBoneWeights><boneName>Dummy01</boneName></m_SubStateBoneWeights>
+    <m_SubStateBoneWeights><boneName>Translation_Data</boneName></m_SubStateBoneWeights>
+</animNode>

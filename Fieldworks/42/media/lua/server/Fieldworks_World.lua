@@ -1,5 +1,6 @@
 if isClient() then return end
 require "Fieldworks_Targets"
+require "Fieldworks_Injector"
 local F = Fieldworks
 
 require "Fieldworks_Options"
@@ -53,6 +54,10 @@ function F.apply(kind, square, player, tool, seedItem, doses)
     if kind=="RowDibbler" then
         crop=F.seedType(seedItem)
         if not crop then return false,"Seed" end
+    elseif kind=="ChemicalInjector" then
+        -- The service action passes its selected remedy in the treatment slot.
+        local issue=F.injectIssue(plant,seedItem)
+        if issue then return false,issue end
     end
     if work.object then F.migratePlot(work.object,true) end
     if work.cover then
@@ -84,6 +89,19 @@ function F.apply(kind, square, player, tool, seedItem, doses)
         plant:seed(crop, skill)
     elseif kind == "SprayLine" then
         plant:water(nil, doses or 1)
+    elseif kind == "ChemicalInjector" then
+        -- Native methods own the growth bonus, disease levels, fly effects
+        -- and crop replication. The caller consumes one synced use on success.
+        local skill=player:getPerkLevel(Perks.Farming)
+        if seedItem=="@fertilizer" then
+            plant:fertilize({compost=false,skill=skill})
+        elseif seedItem=="@mildew" then
+            plant:cureMildew(nil,1,skill)
+        elseif seedItem=="@insecticide" then
+            plant:cureFlies(nil,1,skill)
+        elseif seedItem=="@slugs" then
+            plant:cureSlugs(nil,1,skill)
+        end
     end
     if work.object and work.object.transmitModData then work.object:transmitModData() end
     return true, nil

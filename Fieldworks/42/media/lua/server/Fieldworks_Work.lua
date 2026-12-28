@@ -82,6 +82,31 @@ local function workOne(player,tool,kind,sq,seed)
     return ok,reason
 end
 
+local function inject(player,tool,first,mode,snapshot)
+    local plan=F.injectPlan(player,first,mode,tool)
+    if not plan.snapshot then return false,0,plan.block end
+    if plan.snapshot~=snapshot then return false,0,"Stale" end
+    if plan.block then return false,0,plan.block end
+    local worked,indices,reason=0,"",plan.short
+    for i,sq in ipairs(plan.cells) do
+        if plan.active[i] then
+            local ready,issue=F.gearReady(tool)
+            if not ready then reason=issue break end
+            -- Reacquire a live container each time. Depletion may replace
+            -- one bottle with its empty version and expose another stack.
+            local supply=F.injectSupply(player,mode,false)
+            if not supply then reason="NoTreatment" break end
+            local ok,why=F.apply("ChemicalInjector",sq,player,tool,mode)
+            if not ok then reason=why or "Stale" break end
+            supply:UseAndSync()
+            F.useGear(player,tool,sq,false)
+            worked=worked+1
+            indices=indices..tostring(i)
+        end
+    end
+    return worked>0,worked,reason,indices
+end
+
 local targets={[0]=true,[50]=true,[70]=true,[90]=true,[100]=true}
 function F.work(player,item,first,direction,length,seedType,waterTarget,source,token,snapshot)
     local tool=F.owned(player,item)
@@ -91,6 +116,11 @@ function F.work(player,item,first,direction,length,seedType,waterTarget,source,t
     if not claim(player,token) then return false,0,"Stale" end
     if length==0 then return emptyBag(player,tool) end
     if not F.reachable(player,first) then return false,0,"Path" end
+    if kind=="ChemicalInjector" then
+        if not token or type(snapshot)~="string" or not F.treatments[seedType]
+                or source~="carry" or waterTarget~=0 then return false,0,"Unavailable" end
+        return inject(player,tool,first,seedType,snapshot)
+    end
     if (snapshot or token) and snapshot~=F.snapshot(player,first,direction,length,source) then
         return false,0,"Stale"
     end

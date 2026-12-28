@@ -28,6 +28,41 @@ local function start(player,tool,length,cfg)
     getCell():setDrag(cursor,player:getPlayerNum())
 end
 
+-- Selecting a treatment from inventory starts a pipe cursor. A right-click
+-- on an actual pipe can use it directly, with the same fresh planning pass.
+local treatments={
+    {"@fertilizer","Fertilizer"}, {"@mildew","Mildew"},
+    {"@insecticide","Insecticide"}, {"@slugs","Slugs"}
+}
+local function connect(player,tool,cfg,pipe)
+    F.queueRow(player,tool,pipe,1,1,cfg)
+end
+
+local function injectorMenu(menu,player,tool,pipe)
+    local ready,reason=F.gearReady(tool)
+    if not ready then disabled(menu,F.rowReason(reason)) return end
+    if F.rowBusy(player) then disabled(menu,F.text("Pending")) return end
+    if F.canResume(player,tool) then menu:addOption(F.text("ResumePipe"),player,F.resumeRow,tool) end
+    if not pipe then disabled(menu,F.text("PipeHint")) end
+    for _,choice in ipairs(treatments) do
+        local cfg={treatment=choice[1],label=choice[2]}
+        local label=F.text(cfg.label)
+        if pipe then
+            local plan=F.pipePreview(player,tool,pipe,cfg.treatment)
+            if plan.count>0 then
+                menu:addOption(F.text("ApplyTreatment",label,plan.count),player,connect,tool,cfg,pipe)
+            else
+                disabled(menu,label.." · "..F.rowReason(plan.short))
+            end
+        else
+            local supply=F.supply(player,"ChemicalInjector",cfg.treatment,true)
+            local name=F.text("TankLabel",label,supply)
+            if supply>0 then menu:addOption(name,player,start,tool,1,cfg)
+            else disabled(menu,name) end
+        end
+    end
+end
+
 local function sizes(menu,player,tool,prefs,seed,mulch)
     local choices=F.kind(tool)=="SprayLine" and longRows or shortRows
     local cfg={}
@@ -98,6 +133,7 @@ local function toolMenu(context,player,tool,kind)
     local menu=submenu(context,F.text(kind))
     if not F.owned(player,tool) then disabled(menu,F.text("OnFoot")) return end
     F.serviceMenu(menu,player,tool)
+    if kind=="ChemicalInjector" then return injectorMenu(menu,player,tool) end
     local names,counts,keys
     if kind=="RowDibbler" then names,counts,keys=seeds(player) end
     local prefs=F.rowPrefs(player,kind,names)
@@ -163,4 +199,31 @@ Events.OnFillInventoryObjectContextMenu.Add(function(num,context,items)
             toolMenu(context,player,item,kind)
         end
     end
+end)
+
+Events.OnFillWorldObjectContextMenu.Add(function(num,context,objects,test)
+    if test and ISWorldObjectContextMenu.Test then return true end
+    local player=getSpecificPlayer(num)
+    if not player or player:isDead() or player:getVehicle() then return end
+    local pipe,seen=nil,{}
+    for _,obj in ipairs(objects) do
+        local sq=obj:getSquare()
+        if sq and not seen[sq] then
+            seen[sq]=true
+            if F.pipeAt(sq) then pipe=sq break end
+        end
+    end
+    if not pipe then return end
+    local items=player:getInventory():getItems()
+    local tool
+    for i=0,items:size()-1 do
+        local item=items:get(i)
+        if F.kind(item)=="ChemicalInjector" and F.owned(player,item) then
+            tool=item
+            if F.gearReady(item) then break end
+        end
+    end
+    if not tool then return end
+    if test then return ISWorldObjectContextMenu.setTest() end
+    injectorMenu(submenu(context,F.text("ChemicalInjector")),player,tool,pipe)
 end)

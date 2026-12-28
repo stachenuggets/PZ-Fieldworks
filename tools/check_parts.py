@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "Fieldworks/42/media"
-TOOLS = {"PowerTiller", "BagMower", "WheelHoe", "BedRoller", "RowDibbler", "SprayLine"}
+TOOLS = {"PowerTiller", "BagMower", "WheelHoe", "BedRoller", "RowDibbler", "ChemicalInjector"}
 PARTS = {"MowerBlade", "BluntBlade", "TillerTines", "WornTines", "LightCatcher",
          "CanvasCatcher", "ServiceKit"}
 WORN = {"BluntBlade", "WornTines"}
@@ -60,7 +60,7 @@ def recipes(media):
 def verify(media=MEDIA, game=None):
     media = Path(media)
     items = {}
-    for group, expected in (("Parts", PARTS), ("Items", TOOLS)):
+    for group, expected in (("Parts", PARTS), ("Items", TOOLS | {"SprayLine"})):
         entries = re.findall(r"\bitem\s+(\w+)\s*{([^}]+)}", scripts(media, group))
         require(len(entries) == len(expected) and set(dict(entries)) == expected, group + " registry")
         items.update(entries)
@@ -81,7 +81,7 @@ def verify(media=MEDIA, game=None):
 
     catalog = recipes(media)
     built = {entry[2] for entry in catalog.values()}
-    require(built == set(items) - WORN and len(catalog) == 13, "Missing tool or part recipe")
+    require(built == set(items) - WORN - {"SprayLine"} and len(catalog) == 13, "Missing tool or part recipe")
     native, tags = set(), set()
     for name, (_, _, out, ingredients) in catalog.items():
         require(name.endswith("FW" + out), f"Wrong recipe output for {name}")

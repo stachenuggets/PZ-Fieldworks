@@ -199,6 +199,63 @@ assert(#jobs==1 and jobs[1].source=="carry" and jobs[1].waterTarget==70 and jobs
 F.rowResult(gardener,jobs[1].token,true,2,"NoWater","23")
 assert(messages[#messages]=="Finished 2 3  ·  Reason_NoWater" and not F.canResume(gardener,hose))
 
+-- The injector addresses one inlet while the results refer to individual
+-- crops on both branches. Re-plan the entire network after an interruption.
+do
+    local inlet,extension=at(0,0),at(1,0)
+    local west,north,south=at(-1,0),at(0,-1),at(0,1)
+    local injector=add("Fieldworks.ChemicalInjector")
+    local spray=add("Base.GardeningSprayCigarettes")
+    local uses=2
+    function spray:getCurrentUses() return uses end
+    local function pipe(sq,id)
+        local item={getFullType=function() return "Base.MetalPipe" end,
+            getCondition=function() return 2 end,getID=function() return id end}
+        sq.pipes={size=function() return 1 end,
+            get=function() return {getItem=function() return item end} end}
+    end
+    function square:getWorldObjects() return self.pipes end
+    local original=F.target
+    function F.target(kind,sq)
+        if kind~="ChemicalInjector" then return original(kind,sq) end
+        if sq.crop then return {plant=sq.crop,object={getModData=function() return {} end}} end
+    end
+    local mix={treatment="@insecticide",label="Insecticide"}
+    local function preview() return F.pipePreview(gardener,injector,inlet,mix.treatment) end
+    assert(preview().block=="Pipe" and F.rowLimit("ChemicalInjector")==1)
+    pipe(inlet,501)
+    pipe(extension,502)
+    assert(preview().block=="Crop")
+    west.crop,south.crop,at(1,1).crop={fliesLvl=0},{fliesLvl=4},{fliesLvl=2}
+    local plan=preview()
+    assert(#plan.pipes==2 and plan.sourceSpot==north and plan.count==2 and plan.length==3)
+    assert(plan.reason[1]=="Healthy" and plan.active[2] and plan.active[3])
+    assert(F.rowCost(plan,mix)=="DoseCount 2 2")
+    north.impassable,extension.impassable=true,true
+    assert(preview().block=="Path" and preview().count==0)
+    extension.impassable=nil
+    assert(preview().sourceSpot==extension)
+    north.impassable=nil
+    uses=1
+    assert(preview().short=="NoTreatment" and preview().count==1)
+    jobs={}
+    assert(F.queueRow(gardener,injector,inlet,1,1,mix) and #jobs==1)
+    local batch=jobs[1]
+    assert(batch.length==1 and batch.direction==1 and batch.seedType==mix.treatment and batch.sq==inlet)
+    F.rowCancelled(batch)
+    assert(F.canResume(gardener,injector) and not F.canResume(other,injector))
+    inlet.pipes=nil
+    assert(not F.resumeRow(gardener,injector) and #jobs==1)
+    pipe(inlet,503)
+    assert(F.resumeRow(gardener,injector) and #jobs==2)
+    F.rowResult(gardener,jobs[2].token,true,1,"NoTreatment","2")
+    assert(messages[#messages]=="Treated 1 2  ·  Reason_NoTreatment" and not F.canResume(gardener,injector))
+    assert(not F.rowBusy(gardener))
+    west.crop,south.crop,at(1,1).crop=nil,nil,nil
+    inlet.pipes,extension.pipes=nil,nil
+    F.target=original
+end
+
 -- Interrupt before each pending step. Completed plots stay eligible in this
 -- mock, so the server acknowledgement is the only defense against replay.
 local setup={side="Near",spacing=1}

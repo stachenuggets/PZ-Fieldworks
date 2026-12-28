@@ -52,6 +52,16 @@ module Fieldworks
         Tooltip = Tooltip_FW_RowDibbler,
     }
 
+    item ChemicalInjector
+    {
+        DisplayCategory = Gardening,
+        ItemType = base:normal,
+        Weight = 6.0,
+        Icon = FW_ChemicalInjector,
+        WorldStaticModel = FW_ChemicalInjector,
+        Tooltip = Tooltip_FW_ChemicalInjector,
+    }
+
     item SprayLine
     {
         DisplayCategory = Gardening,

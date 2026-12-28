@@ -6,5 +6,5 @@
     "Sandbox_Fieldworks_NoiseMultiplier": "Machine noise radius",
     "Sandbox_Fieldworks_LootMultiplier": "Equipment loot frequency",
     "Sandbox_Fieldworks_MulchHours": "Mulch duration in hours",
-    "Sandbox_Fieldworks_HoseReach": "Hose reach in tiles"
+    "Sandbox_Fieldworks_HoseReach": "Pipe network and hose reach in tiles"
 }

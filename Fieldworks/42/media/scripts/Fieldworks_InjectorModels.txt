@@ -1,0 +1,44 @@
+module Base
+{
+    model FW_Service_Connector
+    {
+        mesh = Static/FW_Service_Connector,
+        texture = WorldItems/FW_ChemicalInjector,
+        scale = 1.0,
+    }
+
+    model FW_Service_Connector_Scuffed
+    {
+        mesh = Static/FW_Service_Connector,
+        texture = WorldItems/FW_ChemicalInjector_Scuffed,
+        scale = 1.0,
+    }
+
+    model FW_Service_Connector_Rusty
+    {
+        mesh = Static/FW_Service_Connector,
+        texture = WorldItems/FW_ChemicalInjector_Rusty,
+        scale = 1.0,
+    }
+
+    model FW_Service_Selector
+    {
+        mesh = Static/FW_Service_Selector,
+        texture = WorldItems/FW_ChemicalInjector,
+        scale = 1.0,
+    }
+
+    model FW_Service_Selector_Scuffed
+    {
+        mesh = Static/FW_Service_Selector,
+        texture = WorldItems/FW_ChemicalInjector_Scuffed,
+        scale = 1.0,
+    }
+
+    model FW_Service_Selector_Rusty
+    {
+        mesh = Static/FW_Service_Selector,
+        texture = WorldItems/FW_ChemicalInjector_Rusty,
+        scale = 1.0,
+    }
+}

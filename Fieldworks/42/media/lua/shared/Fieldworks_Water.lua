@@ -68,7 +68,10 @@ end
 
 -- Pin the original barrel and crop revisions to the timed action. Soil and
 -- grass still require live suitability checks when there is no plant object.
-function F.snapshot(player,first,direction,length,source)
+function F.snapshot(player,first,direction,length,source,seedType)
+    if F.treatments[seedType] then
+        return F.injectPlan(player,first,seedType).snapshot
+    end
     local out={}
     if source=="barrel" then
         local _,_,key=F.findBarrel(player,first)

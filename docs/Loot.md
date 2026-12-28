@@ -2,7 +2,7 @@
 
 Each row models **1,000,000 containers** already assigned to that list. The percentage is the chance of at least one usable Fieldworks tool in one container. A visit to a building may include several eligible containers or none.
 
-The **supplied** player has the appropriate fuel, seed or water. The **empty inventory** player can start work without any supplies. Both have a valid target and enough carrying capacity.
+The **supplied** player has the appropriate fuel, seed or treatment supplies. The **empty inventory** player can start work without any supplies. Both have a valid target and enough carrying capacity.
 
 | Container | Rolls | Supplied, exact | Supplied, simulated | Empty inventory, exact | Empty inventory, simulated |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -20,11 +20,11 @@ The ready label marks tools that work with an empty inventory. The simulator cal
 
 | Distribution | Native entries | Expected native hits | Fieldworks weights per roll |
 | --- | ---: | ---: | --- |
-| GarageTools | 70 | 11.69 | BagMower 0.1, SprayLine 0.1 |
+| GarageTools | 70 | 11.69 | BagMower 0.1, ChemicalInjector 0.1 |
 | BarnTools | 44 | 12.58 | PowerTiller 0.15, WheelHoe 0.3 (ready), BedRoller 0.2 (ready), RowDibbler 0.2 |
-| GardenStoreTools | 20 | 5.00 | PowerTiller 0.1, BagMower 0.15, WheelHoe 0.4 (ready), SprayLine 0.3 |
+| GardenStoreTools | 20 | 5.00 | PowerTiller 0.1, BagMower 0.15, WheelHoe 0.4 (ready), ChemicalInjector 0.3 |
 | CrateFarming | 120 | 14.60 | BedRoller 0.15 (ready), RowDibbler 0.2 |
-| CrateGardening | 94 | 12.49 | WheelHoe 0.15 (ready), SprayLine 0.15 |
+| CrateGardening | 94 | 12.49 | WheelHoe 0.15 (ready), ChemicalInjector 0.15 |
 
 ## Assumptions and limits
 

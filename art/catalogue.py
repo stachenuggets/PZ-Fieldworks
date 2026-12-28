@@ -16,7 +16,7 @@ PAPER, INK, PALE, RED, GOLD = "#f5edd9", "#123e34", "#bdb8a1", "#c24a25", "#f6b2
 GEAR = [
     ("PowerTiller", "Power Tiller", "Breaks soil into furrows.", "GAS", .36, .83, .68),
     ("BagMower", "Bagging Mower", "Collects grass as you cut.", "GAS", .39, .82, .78),
-    ("SprayLine", "Sprinkler Line", "Waters up to eight plots.", "WATER", .50, .77, .86),
+    ("ChemicalInjector", "Chemical Injector", "Four treatments. One pipe.", "PIPE", .49, .83, .93),
     ("BedRoller", "Seedbed Roller", "Prepares furrows for planting.", "MANUAL", .35, .84, .70),
     ("RowDibbler", "Single-Row Dibbler", "Plants one seed per furrow.", "MANUAL", .19, .88, .38),
     ("WheelHoe", "Wheel Hoe", "Pulls weeds around crops.", "MANUAL", .22, .86, .44),
@@ -122,13 +122,13 @@ def sheet():
         ink(cx-207,top+5,"%02d"%(i+1),"consolab",24,RED)
         rect(cx-206,top+33,cx-181,top+36,RED)
         ink(cx-206,top+50,mode,"consolab",16,INK,spacing=1)
-        # The hose reel is shown in three-quarter view, with room for the crank.
+        # Leave space for the forward coupling.
         place(tool,cx+10,top+353,391 if i==2 else 397,309 if i==2 else 348)
         ink(cx,top+384,title,"ROCKB",39,INK,"mt",419)
         ink(cx,top+438,desc,"arial",24,"#404b3f","mt",417)
     rect(0,1276,1500,1350,INK)
     ink(54,1304,"PROJECT ZOMBOID    /    BUILD 42","arialbd",19,PAPER,spacing=2)
-    ink(1446,1304,"BLENDER MODEL PREVIEW    •    V0.4","consolab",20,GOLD,"rt",spacing=1)
+    ink(1446,1304,"BLENDER MODEL PREVIEW    •    V0.5","consolab",20,GOLD,"rt",spacing=1)
     output=finish(DOCS/"Fieldworks-Equipment.png",1800)
     output.resize((1000,900),resample).save(ART/"cache/Proof.png")
 

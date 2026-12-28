@@ -5,6 +5,7 @@ require "Fieldworks_Text"
 local F = Fieldworks
 
 function F.rowLimit(kind)
+    if kind=="ChemicalInjector" then return 1 end
     return kind=="SprayLine" and 8 or 5
 end
 
@@ -83,6 +84,34 @@ local function walkingSpot(player,sq,v,side)
     end
 end
 
+-- A pipe is one connection, even when its outlets form a branched bed.
+-- Choose an open neighbour on either axis, starting on the player's side.
+local function pipeSpot(player,sq)
+    local here=player:getCurrentSquare()
+    if not here or here:getZ()~=sq:getZ() then return nil end
+    local dx,dy=math.abs(here:getX()-sq:getX()),math.abs(here:getY()-sq:getY())
+    local axis=dx>dy and 2 or 1
+    return walkingSpot(player,sq,F.directions[axis],"Near") or
+           walkingSpot(player,sq,F.directions[3-axis],"Near")
+end
+
+function F.pipePreview(player,item,first,treatment)
+    local p=F.injectPlan(player,first,treatment,item)
+    p.kind,p.direction,p.first="ChemicalInjector",1,first
+    p.length=#p.cells
+    if not p.block and p.count>0 then
+        p.sourceSpot=pipeSpot(player,first)
+        if not p.sourceSpot then p.block="Path" end
+    end
+    if p.block then
+        p.count,p.active,p.short=0,{},p.block
+    end
+    for i=1,p.length do
+        if p.reason[i] then p.firstSkip=i break end
+    end
+    return p
+end
+
 local function seedFor(cfg,i)
     local slot=(i-1)/cfg.spacing
     if slot~=math.floor(slot) then return nil,"Spacing" end
@@ -135,6 +164,7 @@ end
 local stops={NoFuel=true,NoSeed=true,NoWater=true,NoGrass=true,BagFull=true,Dull=true,Broken=true,Path=true}
 function F.planRow(player,item,first,direction,length,cfg,b,done)
     local kind=F.kind(item)
+    if kind=="ChemicalInjector" then return F.pipePreview(player,item,first,cfg.treatment) end
     local cells,block=F.row(player,first,direction,length)
     local p={cells=cells,block=block or "Blocked",direction=direction,length=length,
         kind=kind,first=first,seeds={},steps={},active={},reason={},count=0,doses=0,
@@ -156,6 +186,9 @@ function F.planRow(player,item,first,direction,length,cfg,b,done)
 end
 
 function F.rowCost(p,cfg)
+    if p.kind=="ChemicalInjector" then
+        return F.text("DoseCount",p.count,p.supply or 0)
+    end
     if cfg.mulch then return F.text("Grass",2*p.count) end
     if p.kind=="RowDibbler" then
         local names=cfg.names or {}

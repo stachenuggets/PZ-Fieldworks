@@ -8,6 +8,8 @@ function ISFieldworksAction:isValid()
     local kind=F.kind(tool)
     if not F.validRequest(kind,self.direction,self.length) then return false end
     if self.length==0 then return not F.gear(tool).future and F.bag(tool)>0 end
+    if kind=="ChemicalInjector" and (not F.treatments[self.seedType] or not self.token
+            or not self.snapshot or self.source~="carry" or self.waterTarget~=0) then return false end
     return self.sq~=nil and F.gearReady(tool) and
         (kind~="BagMower" or F.bag(tool)+2<=F.gear(tool).capacity)
 end
@@ -48,6 +50,8 @@ function ISFieldworksAction:start()
     local anim,frame,drive="FW_Push"..kind,"FW_Held_"..kind,"FW_Drive_"..kind
     if empty then
         anim,frame,drive="FW_EmptyBag","FW_Service_Mower","FW_Service_Catcher"
+    elseif kind=="ChemicalInjector" then
+        anim,frame,drive="FW_ConnectInjector","FW_Service_Connector","FW_Service_Selector"
     elseif kind=="SprayLine" then
         anim,frame,drive="FW_SetSprinkler","FW_Service_Reel","FW_Service_Stake"
     end
@@ -131,7 +135,7 @@ function ISFieldworksAction:new(character,item,sq,direction,length,seedType,wate
     o.waterTarget,o.source,o.token=waterTarget or 0,source or "carry",token
     o.animEvent=ISFieldworksAction.animEvent
     if token and length~=0 and sq and F.validRequest(F.kind(item),direction,length) then
-        o.snapshot=snapshot or F.snapshot(character,sq,direction,length,o.source)
+        o.snapshot=snapshot or F.snapshot(character,sq,direction,length,o.source,seedType)
     end
     o.maxTime=o:getDuration()
     o.caloriesModifier=2

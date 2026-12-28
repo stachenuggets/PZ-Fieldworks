@@ -35,6 +35,13 @@ module Base
         scale = 0.125,
     }
 
+    model FW_ChemicalInjector
+    {
+        mesh = WorldItems/FW_ChemicalInjector,
+        texture = WorldItems/FW_ChemicalInjector,
+        scale = 0.125,
+    }
+
     model FW_SprayLine
     {
         mesh = WorldItems/FW_SprayLine,

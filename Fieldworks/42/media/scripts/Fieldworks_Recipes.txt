@@ -124,7 +124,7 @@ module Fieldworks
         }
     }
 
-    craftRecipe CraftFWSprayLine
+    craftRecipe CraftFWChemicalInjector
     {
         timedAction = Making,
         time = 300,
@@ -134,7 +134,8 @@ module Fieldworks
         xpAward = Maintenance:8,
         inputs
         {
-            item 3 [Base.RubberHose],
+            item 4 [Base.WaterBottle],
+            item 2 [Base.RubberHose],
             item 2 [Base.MetalPipe] flags[NoBrokenItems],
             item 2 [Base.ScrapMetal],
             item 4 [Base.Wire],
@@ -144,7 +145,7 @@ module Fieldworks
         }
         outputs
         {
-            item 1 Fieldworks.SprayLine,
+            item 1 Fieldworks.ChemicalInjector,
         }
     }
 }

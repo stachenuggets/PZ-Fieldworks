@@ -230,7 +230,13 @@ local file=assert(io.open("Fieldworks/42/media/scripts/Fieldworks_Recipes.txt","
 local recipes=file:read("*a")
 file:close()
 for kind,items in pairs(F.salvage) do
-    local recipe=assert(recipes:match("craftRecipe CraftFW"..kind.."%s*{(.-)outputs"))
+    local recipe=recipes:match("craftRecipe CraftFW"..kind.."%s*{(.-)outputs")
+    if kind=="SprayLine" then
+        -- The retired v0.4 reel can still return parts in existing saves.
+        assert(not recipe)
+        recipe="item 3 [Base.RubberHose], item 2 [Base.ScrapMetal],"
+    end
+    assert(recipe,kind)
     for _,row in ipairs(items) do
         local input=tonumber(recipe:match("item (%d+) %["..row[1]:gsub("%.","%%.").."%]"))
         assert(input and input>row[2] and row[2]>0)

@@ -7,6 +7,7 @@ local castings = {
     BagMower={mass=8, life=1.5, cutter=4, tank=1.00},
     WheelHoe={mass=3.5, life=1.0}, BedRoller={mass=5, life=.75},
     RowDibbler={mass=3, life=.8}, SprayLine={mass=4, life=.5},
+    ChemicalInjector={mass=6,life=.7},
 }
 
 local function bounded(n, fallback, high)

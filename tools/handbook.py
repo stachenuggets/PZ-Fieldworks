@@ -11,7 +11,7 @@ DOCS = ROOT / "docs"
 MANUAL = DOCS / "Handbook.html"
 SHEET = DOCS / "Fieldworks-Equipment.png"
 MATERIALS = {
-    "EngineParts": "Spare Engine Parts", "GardenFork": "Garden Fork", "MetalPipe": "Iron Pipe",
+    "EngineParts": "Spare Engine Parts", "GardenFork": "Garden Fork", "MetalPipe": "Iron Pipe", "WaterBottle": "Water Bottle",
     "SheetMetal": "Steel Sheet", "Screws": "Screws", "Wire": "Wire",
     "CircularSawblade": "Circular Sawblade", "Tarp": "Tarp", "GardenHoe": "Garden Hoe",
     "Plank": "Plank", "SmallSheetMetal": "Steel Sheet - Small", "Hinge": "Door Hinge",
@@ -37,16 +37,16 @@ PAGES = {
         "32 tufts at an extra 0.30 weight. The host can change the base size.",
         "Cannot switch to the light bag", "Empty enough grass for the smaller bag, carry the light bag "
         "in your main inventory and remove its favorite mark. A swap returns the old bag."),
-    "SprayLine": (
-        "Water the row", "1–8 plots · one setup",
-        "Choose a water source under Row settings. Carry clean or tainted water in separate containers, "
-        "or start near a rain collector barrel. The default hose reaches eight steps around obstacles.",
-        "Select one dose or aim for 50, 70, 90 or 100 percent. Each dose raises moisture by up to ten "
-        "points. The line stops dosing a plant before the next dose would exceed its limit.",
-        "The barrel has water but the preview shows none", "Select Nearby rain barrel. Start closer to the "
-        "barrel and leave a clear outdoor route. A mixed fluid or a partial dose cannot feed the line.",
-        "A crop stays below the target", "Check its moisture limit and the remaining water. A full dose "
-        "must fit under the crop’s maximum. Try a shorter row when supplies run low."),
+    "ChemicalInjector": (
+        "Treat through pipes", "1–8 crops · one setup",
+        "Drop one intact Iron Pipe on each tile alongside the crops. Connect tiles edge to edge. "
+        "Carry the injector and the treatment in your main inventory. Right-click it and select a tank.",
+        "Select the first pipe. Red 1 uses Fertilizer, yellow 2 uses Mildew Spray, blue 3 uses Pest Flies Spray "
+        "and green 4 uses Slug Repellent. Each treated plant costs one dose.",
+        "A pipe does not connect", "Use the item named Iron Pipe. Drop it on the ground outdoors. Walls and "
+        "diagonal gaps break the line. The final step from pipe to crop counts toward the reach limit.",
+        "The crop was skipped", "Cures need the matching problem. A fertilized or composted crop "
+        "cannot receive another fertilizer dose here. Check the carried dose count."),
     "BedRoller": (
         "Prepare the seedbed", "1–5 plots · manual",
         "Till a strip of soil first. Run the roller along empty, unplanted furrows.",
@@ -211,7 +211,7 @@ footer{margin:0}.grid,.recipe{font-size:9pt}
 
 INTRO = '''<section>
 <div><h3>Your first bed</h3>
-<p>Start with five patches of dirt and leave a clear path beside them. Till the soil, roll the furrows if you like, then sow with the dibbler. Water the seedlings and collect grass for mulch.</p>
+<p>Start with five patches of dirt and leave a clear path beside them. Till the soil, roll the furrows if you like, then sow with the dibbler. Lay Iron Pipes alongside the seedlings for the injector. Use the mower to gather grass for mulch.</p>
 <p>Look under Farming in the crafting menu for the recipes below. Keep the listed tools in working order. Each recipe makes one item.</p></div>
 <div><h3>Working a row</h3>
 <p>Stay on foot. Right-click a tool in your main inventory. Pick a preset or choose Draw a row and mark the ends. Set your walking side under Row settings.</p>

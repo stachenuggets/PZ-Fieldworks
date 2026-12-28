@@ -85,8 +85,10 @@ function F.target(kind, square)
         if not plant or plant.state ~= "plow" then return nil, "Furrow" end
         work.rolled = object:getModData().FieldworksRolled == true
         if kind == "BedRoller" and work.rolled then return nil, "Rolled" end
-    elseif kind == "WheelHoe" or kind == "SprayLine" or kind == "Mulch" then
+    elseif kind == "WheelHoe" or kind == "SprayLine" or kind == "Mulch" or kind=="ChemicalInjector" then
         if not plant or plant.state ~= "seeded" or not plant:isAlive() then return nil, "Crop" end
+        -- Treatment eligibility depends on the selected remedy, not hydration.
+        if kind=="ChemicalInjector" then return work end
         if kind == "Mulch" then
             if F.mulched(object) then return nil,"Mulched" end
             work.cover = groundCover(square, floor, object, false)

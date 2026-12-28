@@ -13,13 +13,13 @@ local pools = {
     },
     GarageTools = {
         "Fieldworks.BagMower", 0.10,
-        "Fieldworks.SprayLine", 0.10,
+        "Fieldworks.ChemicalInjector", 0.10,
     },
     GardenStoreTools = {
         "Fieldworks.PowerTiller", 0.10,
         "Fieldworks.BagMower", 0.15,
         "Fieldworks.WheelHoe", 0.40,
-        "Fieldworks.SprayLine", 0.30,
+        "Fieldworks.ChemicalInjector", 0.30,
     },
     CrateFarming = {
         "Fieldworks.BedRoller", 0.15,
@@ -27,7 +27,7 @@ local pools = {
     },
     CrateGardening = {
         "Fieldworks.WheelHoe", 0.15,
-        "Fieldworks.SprayLine", 0.15,
+        "Fieldworks.ChemicalInjector", 0.15,
     },
 }
 

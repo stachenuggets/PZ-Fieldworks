@@ -139,7 +139,7 @@ def generate(game, multiplier=None):
         "The percentage is the chance of at least one usable Fieldworks tool in one container. "
         "A visit to a building may include several eligible containers or none.",
         "",
-        "The **supplied** player has the appropriate fuel, seed or water. "
+        "The **supplied** player has the appropriate fuel, seed or treatment supplies. "
         "The **empty inventory** player can start work without any supplies. "
         "Both have a valid target and enough carrying capacity.",
         "",

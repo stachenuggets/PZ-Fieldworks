@@ -39,9 +39,10 @@ for _, pool in pairs(pools) do
         seen[id] = true
     end
 end
-for _, id in ipairs({"PowerTiller", "BagMower", "WheelHoe", "BedRoller", "RowDibbler", "SprayLine"}) do
+for _, id in ipairs({"PowerTiller", "BagMower", "WheelHoe", "BedRoller", "RowDibbler", "ChemicalInjector"}) do
     assert(seen["Fieldworks." .. id], "no loot for " .. id)
 end
+assert(not seen["Fieldworks.SprayLine"],"legacy sprinkler should not spawn")
 -- Overhauls can remove a vanilla pool or replace it with a junk-only list.
 pools.CrateFarming = nil
 pools.CrateGardening = { junk = {} }

@@ -22,6 +22,7 @@ F.salvage = {
     WheelHoe={{"Base.Screws",2}},
     BedRoller={{"Base.MetalPipe",1},{"Base.Screws",2}},
     RowDibbler={{"Base.SmallSheetMetal",1},{"Base.Nails",2}},
+    ChemicalInjector={{"Base.MetalPipe",1},{"Base.RubberHose",1},{"Base.ScrapMetal",1}},
     SprayLine={{"Base.RubberHose",1},{"Base.ScrapMetal",1}},
 }
 

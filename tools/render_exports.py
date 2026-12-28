@@ -64,7 +64,7 @@ fill = bpy.context.object
 fill.rotation_euler = (-fill.location).to_track_quat('-Z','Y').to_euler()
 fill.data.energy,fill.data.size = 270,5
 wear='--wear' in sys.argv
-names=['PowerTiller']*3+['BagMower']*3 if wear else ['PowerTiller','BagMower','SprayLine','BedRoller','RowDibbler','WheelHoe']
+names=['PowerTiller']*3+['BagMower']*3 if wear else ['PowerTiller','BagMower','ChemicalInjector','BedRoller','RowDibbler','WheelHoe']
 for i, name in enumerate(names):
     stem = 'FW_'+name
     bpy.ops.import_scene.fbx(filepath=str(media/'models_X/WorldItems'/(stem+'.fbx')),use_image_search=False)
@@ -77,7 +77,7 @@ for i, name in enumerate(names):
     bs=nodes['Principled BSDF']
     bs.inputs['Roughness'].default_value=.62
     o.location=right*(i%3-1)*1.53 + back*(.5-i//3)*2.94
-    if name=='SprayLine':
+    if name=='ChemicalInjector':
         o.location+=back*.28
 s.render.filepath=str(root/'docs'/('Fieldworks-Wear.png' if wear else 'Fieldworks-Exports.png'))
 bpy.ops.render.render(write_still=True)

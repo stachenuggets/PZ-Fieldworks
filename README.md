@@ -1,10 +1,10 @@
 # Fieldworks · Farm Equipment for Project Zomboid
 
-**Build 42** · **v0.4.0 preview** · **English & Español** · **Mod ID `Fieldworks`**
+**Build 42** · **v0.5.0 preview** · **English & Español** · **Mod ID `Fieldworks`**
 
-Turn a patch of Kentucky dirt into a working garden. Mow the grass for mulch, roll a bed for planting, then run a sprinkler from the barrel behind the shed. A full mower bag covers eight plants. Starting that engine might also bring company.
+Turn a patch of Kentucky dirt into a working garden. Mow the grass for mulch, roll a bed for planting, then route a treatment line through the crops. A full mower bag covers eight plants. Starting that engine might also bring company.
 
-**[Download Fieldworks](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Build42.zip)** · [Install](#install) · [First row](#your-first-row) · [Wheel Hoe files](#wheel-hoe-artist-kit) · [Build and verify](#build-and-verify)
+**[Download Fieldworks](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Build42.zip)** · [Install](#install) · [First row](#your-first-row) · [Chemical Injector](#chemical-injector) · [Artist kits](#artist-kits) · [Build and verify](#build-and-verify)
 
 ![Fieldworks 1993 equipment catalogue with all six machines](docs/Fieldworks-Equipment.png)
 
@@ -31,7 +31,7 @@ The download includes an illustrated handbook at `Fieldworks/common/Handbook.htm
    | --- | :---: | :---: | :---: | :---: | :---: |
    | Planting | Carrot | — | Cabbage | — | Carrot |
 
-4. **Water.** Choose carried water or a nearby rain barrel. The Sprinkler Line covers up to eight squares per setup. Pick one dose or a target of 50, 70, 90 or 100 percent. Each whole dose adds up to ten points. The crop's safe maximum takes priority.
+4. **Feed.** Drop Iron Pipes alongside the planted row and use the [Chemical Injector](#chemical-injector) to apply fertilizer to eligible crops. Water your seedlings with your usual watering tools.
 5. **Maintain.** Weed with the Wheel Hoe or spread two grass tufts around a living crop. Mulch clears loose weeds and suppresses new ones for 72 game hours by default.
 
 ### Read the ground
@@ -42,7 +42,36 @@ The download includes an illustrated handbook at `Fieldworks/common/Handbook.htm
 | <img src="Fieldworks/42/media/ui/FW_Skip.png" width="32" alt="Dash"> | Skip | Read the reason. Leave a full plant or deliberate planting gap alone. |
 | <img src="Fieldworks/42/media/ui/FW_Stop.png" width="32" alt="Stop"> | Blocked | Shorten the row, clear the lane or try the other walking side. |
 
-After an interruption, right-click the same tool and choose **Resume interrupted row**. Fieldworks remembers one interrupted job per local player in the current session. Completed plots stay complete. Recheck a partially watered line by hand before starting another pass.
+After an interruption, right-click the same tool and choose **Resume interrupted row**. Fieldworks remembers one interrupted job per local player in the current session. Completed plots stay complete.
+
+## Chemical Injector
+
+![The operator attaches the brass fitting and sets the CI-4 selector](docs/ChemicalInjector.gif)
+
+**One skid, four remedies, up to eight crops per connection.** The CI-4 fits on one tile. The colors and numbers on the 1993-style jugs match the menu. Supplies come from your main inventory.
+
+| Tank | Carry | What gets treated |
+| --- | --- | --- |
+| 1 · Red | Fertilizer | A living crop without fertilizer or compost |
+| 2 · Yellow | Mildew Spray | Mildew |
+| 3 · Blue | Pest Flies Spray | Flies |
+| 4 · Green | Slug Repellent | Slugs |
+
+**Lay the line.** Drop an intact **Iron Pipe** on each outdoor tile beside the plants. Pipes connect edge to edge and can branch. Leave a free space beside the first pipe to operate the injector. A three-pipe layout can serve six plants.
+
+```text
+      crop   crop   crop
+        │      │      │
+inlet → ● ──── ● ──── ●
+        │      │      │
+      crop   crop   crop
+```
+
+**Choose a tank.** Right-click the injector and point to the first pipe to preview connected plots and supply costs. You can also right-click the pipe directly. Confirm the pass. A healthy plot takes no cure and a crop reached from two pipes is only charged once. A removed pipe or changed target can stop the job before it consumes supplies.
+
+The default reach is eight tile steps, including the last step from a pipe to a plant. Stacking several pipes on one square still creates a single section. Each connection runs once. The kit animation turns the selector lever. In-game you choose the remedy in the menu while the two prop slots hold the fixed skid and the moving brass coupling.
+
+**Existing saves** keep working sprinkler reels. New recipes and loot use the injector. [Sprinkler reference kit](kit/SprayLine/) · [Legacy files](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/SprayLine.zip)
 
 ## Equipment log
 
@@ -50,7 +79,7 @@ After an interruption, right-click the same tool and choose **Resume interrupted
 | --- | --- | --- |
 | Power Tiller | Mechanics 3 | 1.5 L tank, 40 mL per furrow. Replace dull tines. |
 | Bagging Mower | Mechanics 2 | 1 L tank, 25 mL per cut. Collect two tufts per plot. A canvas bag doubles the standard 16-tuft capacity. |
-| Sprinkler Line | Maintenance 1 | Use unmixed clean or tainted water. Leave a clear outdoor route from the barrel to the first plot. |
+| Chemical Injector | Maintenance 1 | Select one of four remedies. Each successful treatment uses one carried dose. |
 | Seedbed Roller | Maintenance 2 | Prepare an empty bed once. The bonus belongs to the furrow. |
 | Single-Row Dibbler | Maintenance 1 | One viable seed per planted furrow. Choose every first, second or third plot. |
 | Wheel Hoe | Carpentry 1 | Clear loose weeds around crops and spread clippings as mulch. Woody growth stays in place. |
@@ -69,21 +98,26 @@ After an interruption, right-click the same tool and choose **Resume interrupted
 | --- | --- |
 | [Powered wheels with audio · 8.5 s](docs/Fieldworks-Wheels.mp4) | The tiller wheel and both mower axles roll on the push and return. The close-up reads the shipped mesh positions and XML event times. |
 | [Five pushing cycles · 15.4 s](docs/Fieldworks-Pushing.mp4) | The operator braces at each plot. A second camera shows the tines, under-deck mower blade and manual drives. |
-| [Bag and sprinkler actions · 4.6 s](docs/Fieldworks-Service.mp4) | Lift, tip and reseat the catcher. Kneel, unspool the hose and plant the stake. |
+| [Mower catcher · 1.7 s](docs/BagMower_EmptyBag.gif) | Lift, tip and reseat the grass bag. The kit includes this action separately from mowing. |
 
 The powered tools use **17 chassis positions** apiece. Animation events select the wheel angles while the second prop track keeps the cutter spinning. The mower's differently sized front and rear tires turn at different rates. The local operator receives these events. Remote observers may see wheels at their starting angles. Dropped equipment remains still.
 
-## Wheel Hoe artist kit
+## Artist kits
 
-**[Download the complete kit](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/WheelHoe.zip)** · [Alignment notes](kit/WheelHoe/README.md)
+**[Download all kits](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Artist-Kits.zip)** or choose an individual machine. Each folder includes a grip-centred FBX, its PNG texture, a transparent 32 × 32 inventory icon, separate character and equipment animation FBXs, the native game action clip and an editable Blender scene. The original survivor uses a 45-joint PZ-compatible rig.
 
-| File | Use |
-| --- | --- |
-| [WheelHoe.fbx](kit/WheelHoe/WheelHoe.fbx) | Static hoe with its origin between the grips and a separate wheel pivot |
-| [WheelHoe.png](kit/WheelHoe/WheelHoe.png) · [Inventory icon](kit/WheelHoe/WheelHoe_Icon.png) | UV atlas and transparent 32 × 32 icon |
-| [Character FBX](kit/WheelHoe/WheelHoe_Character.fbx) · [Game action](kit/WheelHoe/Bob_FW_PushWheelHoe.x) | Original survivor on a PZ-compatible skeleton and the separate Build 42 clip |
-| [Equipment FBX](kit/WheelHoe/WheelHoe_Equipment.fbx) | Matching handle and wheel movement |
-| [WheelHoe.blend](kit/WheelHoe/WheelHoe.blend) | Editable scene with operator, tool, rig and packed paint |
+| Tool and alignment notes | Download | Model and source | Motion |
+| --- | --- | --- | --- |
+| [Power Tiller](kit/PowerTiller/README.md) | [PowerTiller.zip](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/PowerTiller.zip) | [FBX](kit/PowerTiller/PowerTiller.fbx) · [Blender](kit/PowerTiller/PowerTiller.blend) | [Survivor](kit/PowerTiller/PowerTiller_Character.fbx) · [Equipment](kit/PowerTiller/PowerTiller_Equipment.fbx) · [Preview](docs/PowerTiller.gif) |
+| [Bagging Mower](kit/BagMower/README.md) | [BagMower.zip](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/BagMower.zip) | [FBX](kit/BagMower/BagMower.fbx) · [Blender](kit/BagMower/BagMower.blend) | [Survivor](kit/BagMower/BagMower_Character.fbx) · [Equipment](kit/BagMower/BagMower_Equipment.fbx) · [Preview](docs/BagMower.gif) |
+| [Chemical Injector](kit/ChemicalInjector/README.md) | [ChemicalInjector.zip](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/ChemicalInjector.zip) | [FBX](kit/ChemicalInjector/ChemicalInjector.fbx) · [Blender](kit/ChemicalInjector/ChemicalInjector.blend) | [Survivor](kit/ChemicalInjector/ChemicalInjector_Character.fbx) · [Equipment](kit/ChemicalInjector/ChemicalInjector_Equipment.fbx) · [Preview](docs/ChemicalInjector.gif) |
+| [Seedbed Roller](kit/BedRoller/README.md) | [BedRoller.zip](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/BedRoller.zip) | [FBX](kit/BedRoller/BedRoller.fbx) · [Blender](kit/BedRoller/BedRoller.blend) | [Survivor](kit/BedRoller/BedRoller_Character.fbx) · [Equipment](kit/BedRoller/BedRoller_Equipment.fbx) · [Preview](docs/BedRoller.gif) |
+| [Single-Row Dibbler](kit/RowDibbler/README.md) | [RowDibbler.zip](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/RowDibbler.zip) | [FBX](kit/RowDibbler/RowDibbler.fbx) · [Blender](kit/RowDibbler/RowDibbler.blend) | [Survivor](kit/RowDibbler/RowDibbler_Character.fbx) · [Equipment](kit/RowDibbler/RowDibbler_Equipment.fbx) · [Preview](docs/RowDibbler.gif) |
+| [Wheel Hoe](kit/WheelHoe/README.md) | [WheelHoe.zip](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/WheelHoe.zip) | [FBX](kit/WheelHoe/WheelHoe.fbx) · [Blender](kit/WheelHoe/WheelHoe.blend) | [Survivor](kit/WheelHoe/WheelHoe_Character.fbx) · [Equipment](kit/WheelHoe/WheelHoe_Equipment.fbx) · [Preview](docs/WheelHoe.gif) |
+
+**Bagging Mower** also includes the [catcher scene](kit/BagMower/BagMower_EmptyBag.blend), [survivor take](kit/BagMower/BagMower_EmptyBag_Character.fbx) and [catcher animation](kit/BagMower/BagMower_EmptyBag_Equipment.fbx). The bulk download includes the legacy reel for older projects.
+
+Set Blender to **60 fps** before importing. Load both animated FBXs at the scene origin using animation offset 0. The equipment already follows the hands. Open the supplied `.blend` to edit the rig and attachments together. Each tool's notes list its exact frame range.
 
 ## Host settings
 
@@ -98,7 +132,7 @@ The powered tools use **17 chassis positions** apiece. Animation events select t
 | Equipment wear | 1× | 0–5× |
 | Equipment loot frequency | 1× | 0–10× |
 | Mulch duration | 72 hours | 1–336 |
-| Hose reach | 8 tiles | 1–12 |
+| Pipe and hose reach | 8 tiles | 1–12 |
 
 The noise setting controls zombie-attracting sound radius. The canvas bag holds twice the configured base capacity. Lowering capacity preserves existing clippings until the bag is emptied.
 
@@ -106,7 +140,7 @@ The noise setting controls zombie-attracting sound radius. The canvas bag holds 
 
 ## Build and verify
 
-The [30-change checklist](docs/Next-30.md) maps each improvement to its offline checks. The runtime lives in [Fieldworks/42/media](Fieldworks/42/media/). Keep source scenes in [art](art/) and interchange files in [kit](kit/). New models need a script binding, texture, icon and a repeatable import check.
+The [original 0.4 checklist](docs/Next-30.md) maps each improvement to its offline checks. The runtime lives in [Fieldworks/42/media](Fieldworks/42/media/). Keep source scenes in [art](art/) and interchange files in [kit](kit/). New models need a script binding, texture, icon and a repeatable import check.
 
 Use Python 3, Blender 5.3 and the dependencies in [requirements.txt](requirements.txt). Run from the repository root.
 
@@ -116,6 +150,6 @@ python tools/check.py
 python tools/release.py --blender blender --out dist
 ```
 
-For read-only checks against a local Build 42 installation, add `--game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid"` to either check or release. The release task rebuilds meshes, wear materials, animations and bindings in a clean directory, then runs seven Lua suites and geometry checks on the extracted mod. It also removes a wheel pose from a temporary copy to confirm that a broken package fails by filename.
+For read-only checks against a local Build 42 installation, add `--game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid"` to either check or release. The release task rebuilds the artist kits, meshes, wear materials, animations and bindings in a clean directory, then runs seven Lua suites and geometry checks on the extracted mod. It also removes a wheel pose from a temporary copy to confirm that a broken package fails by filename.
 
 [Editable equipment](art/Fieldworks.blend) · [Push rig](art/Fieldworks-Pushing.blend) · [Craft recipes](Fieldworks/42/media/scripts/Fieldworks_Recipes.txt) · [Maintenance recipes](Fieldworks/42/media/scripts/Fieldworks_PartRecipes.txt) · [Offline tests](tests/)

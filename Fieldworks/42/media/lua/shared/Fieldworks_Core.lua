@@ -11,7 +11,8 @@ F.types = {
     WheelHoe    = { time=28, sound="RemovePlant" },
     BedRoller   = { time=24, sound="DropSoilFromSandBag" },
     RowDibbler  = { time=26, sound="SowSeeds" },
-    SprayLine   = { time=96, sound="WaterCrops" }
+    SprayLine   = { time=96, sound="WaterCrops" }, -- existing water reels
+    ChemicalInjector = { time=145, sound="WaterCrops" }
 }
 F.directions = { {-1,0}, {0,-1}, {1,0}, {0,1} }
 
@@ -42,6 +43,7 @@ end
 
 -- Never mix partial doses from different containers. Avoid blended fuel or water.
 function F.supply(player, kind, seedType, countOnly)
+    if kind == "ChemicalInjector" then return F.injectSupply(player,seedType,countOnly) end
     if kind == "Mulch" then
         local grass,items={},player:getInventory():getItems()
         for i=0,items:size()-1 do
@@ -112,9 +114,11 @@ function F.row(player, first, direction, length)
 end
 
 function F.validRequest(kind, direction, length)
+    if kind=="ChemicalInjector" then return direction==1 and length==1 end
     return F.types[kind] ~= nil and F.directions[direction] ~= nil and
         (length == 1 or (kind == "SprayLine" and type(length)=="number" and length>=1 and length<=8 and length==math.floor(length))
         or (kind == "BagMower" and length == 0))
 end
 
 require "Fieldworks_Water"
+require "Fieldworks_Injector"

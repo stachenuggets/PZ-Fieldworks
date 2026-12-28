@@ -44,7 +44,7 @@ def verify(blender,out,game):
             return [x for x in names if x in {'__pycache__','cache','dist','.git','downloads','models_X','anims_X',
                     'Fieldworks_Held.txt','Fieldworks_Finishes.txt','Fieldworks_ServiceModels.txt',
                     'parts.json','counts.json','timing.json','Fieldworks.blend','Fieldworks-Pushing.blend',
-                    'FW_SetSprinkler.xml','FW_EmptyBag.xml'} or x.endswith('.blend1')
+                    'FW_SetSprinkler.xml','FW_EmptyBag.xml','FW_ConnectInjector.xml','Fieldworks_InjectorModels.txt'} or x.endswith('.blend1')
                     or Path(folder).name=='WorldItems' and x.endswith('.png')]
         shutil.copytree(ROOT,build,ignore=ignore)
         def blend(script,*opts,project=None,directory=build):
@@ -54,7 +54,11 @@ def verify(blender,out,game):
         blend('art/build.py','--','--fast')
         for job in ('push','held','service_motion','motion_stage'):
             blend('art/'+job+'.py')
-        blend('art/wheelhoe_kit.py')
+        py('art/injector_paint.py')
+        blend('art/injector_model.py','--','--fast')
+        blend('art/push_kits.py')
+        blend('art/service_kit.py')
+        blend('art/injector_action.py')
         py('art/parts.py')
         py('art/finishes.py')
         py('tools/check_markers.py','--write')
@@ -83,6 +87,7 @@ def verify(blender,out,game):
         py('art/held.py','--verify',directory=project)
         py('tools/check.py',*extra,directory=project)
         blend('tools/check_meshes.py',directory=project)
+        blend('tools/check_injector_motion.py',directory=project)
         # Fault injection touches only this temporary extraction.
         part=runtime/'42/media/models_X/Static/FW_Roll_BagMower_7.x'
         part.rename(part.with_suffix('.omitted'))
