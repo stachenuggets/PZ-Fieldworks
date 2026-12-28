@@ -48,6 +48,7 @@ The manual pipe pass, models, animations and mulch are unchanged.
    - Mildew, flies, aphids or slugs at level 5 or more get one dose of the matching remedy.
    - A crop with no fertilizer or compost gets one dose of fertilizer.
 5. Each plant gets at most one dose of each supply per game hour. The right-click menu shows doses applied and any remedy that ran out.
+6. The Live Water Management computer gets an **Injectors** tab with each tank's contents, doses applied and shortages, plus warnings on Home and a marker on the map. It reads `Fieldworks.auto.status(networkId)` on the server, so keep that function's name and fields stable. The tab needs the updated Live Water Management ([Workshop 3864883720](https://steamcommunity.com/sharedfiles/filedetails/?id=3864883720)).
 
 Drip lines do not carry treatments. Areas that are not loaded are not treated. A broken injector does nothing.
 
@@ -55,7 +56,6 @@ Drip lines do not carry treatments. Areas that are not loaded are not treated. A
 
 - [ ] Play-test in game: tools, animations, loading tanks, treatment through sprinklers.
 - [ ] Test multiplayer. Other players may see out-of-date tank contents until they use the injector.
-- [ ] Show tank status on the Live Water Management computer (a change in that mod).
 - [ ] **Art:** the supply names are gone from the injector's jug labels, since any tank can hold any supply. The preview GIF and catalogue images still show the old labels and need a new render.
 - [ ] **Art (optional):** the roller uses its normal push animation when making furrows.
 

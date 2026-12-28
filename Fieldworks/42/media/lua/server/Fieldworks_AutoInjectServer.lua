@@ -133,6 +133,36 @@ local function onDelivered(part, litres)
     end
 end
 
+-- For Live Water Management's computer: connected injectors on a network. Read only.
+function I.status(net)
+    local out = {}
+    for _, record in pairs(registry()) do
+        if onNetwork(record, net) then
+            local tank, square = find(record.x, record.y, record.z, record.id)
+            if tank or not square then
+                local entry = { x = record.x, y = record.y, z = record.z, treated = record.treated,
+                    capacity = I.CAPACITY, away = tank == nil, slots = {}, missing = {} }
+                if tank then
+                    entry.broken = not F.gearReady(tank)
+                    for i, slot in ipairs(I.slots(tank)) do
+                        entry.slots[i] = { kind = slot.kind, uses = slot.uses }
+                    end
+                end
+                for _, kind in ipairs(I.order) do
+                    if record.missing[kind] then entry.missing[#entry.missing + 1] = kind end
+                end
+                out[#out + 1] = entry
+            end
+        end
+    end
+    table.sort(out, function(a, b)
+        if a.x ~= b.x then return a.x < b.x end
+        if a.y ~= b.y then return a.y < b.y end
+        return a.z < b.z
+    end)
+    return out
+end
+
 local function reply(player, args, tank, record)
     local data = { x = args.x, y = args.y, z = args.z, id = args.id, slots = I.slots(tank),
         treated = record.treated, missing = record.missing }

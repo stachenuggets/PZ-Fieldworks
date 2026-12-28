@@ -68,6 +68,9 @@ assert(plant.aphids==1 and plant.fed==1,"treats what is wrong and feeds once")
 assert(I.slots(tank)[1].uses==9 and I.slots(tank)[2].uses==7)
 local record=next(data.FieldworksAutoInjectors)
 assert(data.FieldworksAutoInjectors[record].missing.Mildew,"reports the empty remedy")
+local view=I.status(7)[1]
+assert(view.slots[1].kind=="Aphids" and view.slots[1].uses==9 and view.treated==2 and not view.broken)
+assert(view.missing[1]=="Mildew" and #view.missing==1 and #I.status(8)==0,"computer status")
 subs.waterDelivered(part,4)
 assert(plant.aphids==1,"cooldown")
 now=now+2
