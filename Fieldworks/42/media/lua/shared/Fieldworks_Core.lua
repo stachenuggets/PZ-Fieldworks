@@ -9,7 +9,7 @@ F.types = {
     PowerTiller = { time=62, fuel=.040, noise=32 },
     BagMower    = { time=48, fuel=.025, noise=26 },
     WheelHoe    = { time=28, sound="RemovePlant" },
-    BedRoller   = { time=24, sound="DropSoilFromSandBag" },
+    BedRoller   = { time=24, till=96, sound="DropSoilFromSandBag" },
     RowDibbler  = { time=26, sound="SowSeeds" },
     SprayLine   = { time=96, sound="WaterCrops" }, -- existing water reels
     ChemicalInjector = { time=145, sound="WaterCrops" }
@@ -122,3 +122,4 @@ end
 
 require "Fieldworks_Water"
 require "Fieldworks_Injector"
+require "Fieldworks_AutoInject"

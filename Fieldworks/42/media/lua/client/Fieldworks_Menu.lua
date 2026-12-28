@@ -32,7 +32,8 @@ end
 -- on an actual pipe can use it directly, with the same fresh planning pass.
 local treatments={
     {"@fertilizer","Fertilizer"}, {"@mildew","Mildew"},
-    {"@insecticide","Insecticide"}, {"@slugs","Slugs"}
+    {"@insecticide","Insecticide"}, {"@slugs","Slugs"},
+    {"@aphids","Aphids"}
 }
 local function connect(player,tool,cfg,pipe)
     F.queueRow(player,tool,pipe,1,1,cfg)

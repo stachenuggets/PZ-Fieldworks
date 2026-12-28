@@ -14,7 +14,8 @@ Resume interrupted work with the same tool in this session.
 
 THE FIRST BED
 Till outdoor dirt, roll each empty furrow once for a one-level planting
-bonus, then sow with loose seeds. The dibbler can alternate crops and leave
+bonus, then sow with loose seeds. No fuel? The roller also makes furrows in
+bare dirt, slowly and quietly. The dibbler can alternate crops and leave
 one or two tiles between planting slots. Use the wheel hoe for loose weeds.
 Two grass tufts mulch one living crop for 72 hours at default settings.
 
@@ -28,10 +29,17 @@ pipe or use the injector's menu to preview the line.
 2  YELLOW   Mildew Spray for mildew
 3  BLUE     Pest Flies Spray for flies
 4  GREEN    Slug Repellent for slugs
+ANY TANK    Aphid Spray for aphids
 
 Each treated plant uses one dose. The last step from pipe to crop counts
 toward the default eight-tile limit. Choose a new pass for each remedy.
 Use normal watering tools for irrigation. Reels already in saves still work.
+
+LIVE WATER (OPTIONAL)
+With LiveWater and Live Water Management enabled, drop the injector on or
+beside a sprinkler pipe that has a management sensor on its network.
+Right-click it, pour in up to four supplies and connect it. Sick crops are
+treated whenever those sprinklers water them. Dump its tanks before salvage.
 
 SERVICE
 The mower spends 25 mL per cut and collects two grass tufts. Empty the

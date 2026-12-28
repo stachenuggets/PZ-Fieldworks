@@ -95,7 +95,7 @@ def tests():
     compile_lua = LuaRuntime().eval('function(f) assert(loadfile(f)) end')
     for path in sorted(LUA.rglob("*.lua")):
         compile_lua(str(path))
-    suites = ["world","work","loot","client","plan","gear","resources"]
+    suites = ["world","work","loot","client","plan","gear","resources","autoinject"]
     for suite in suites:
         lua = LuaRuntime()
         lua.execute(f'dofile("tests/{suite}.lua")')

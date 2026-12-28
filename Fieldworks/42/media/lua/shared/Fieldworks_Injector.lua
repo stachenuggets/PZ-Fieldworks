@@ -10,6 +10,7 @@ F.treatments={
     ["@mildew"]={item="Base.GardeningSprayMilk", field="mildewLvl"},
     ["@insecticide"]={item="Base.GardeningSprayCigarettes", field="fliesLvl"},
     ["@slugs"]={item="Base.SlugRepellent", field="slugsLvl"},
+    ["@aphids"]={item="Base.GardeningSprayAphids", field="aphidLvl"},
 }
 
 function F.injectSupply(player,mode,countOnly)

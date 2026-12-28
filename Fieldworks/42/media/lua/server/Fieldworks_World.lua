@@ -65,7 +65,7 @@ function F.apply(kind, square, player, tool, seedItem, doses)
             square:transmitRemoveItemFromSquare(obj)
         end
     end
-    if kind == "PowerTiller" then
+    if kind == "PowerTiller" or (kind == "BedRoller" and not plant) then
         if work.floor:getProperties():has(IsoPropertyType.GRASS_FLOOR) and square:checkHaveGrass() then
             square:removeGrass()
         end
@@ -101,6 +101,8 @@ function F.apply(kind, square, player, tool, seedItem, doses)
             plant:cureFlies(nil,1,skill)
         elseif seedItem=="@slugs" then
             plant:cureSlugs(nil,1,skill)
+        elseif seedItem=="@aphids" then
+            plant:cureAphids(nil,1,skill)
         end
     end
     if work.object and work.object.transmitModData then work.object:transmitModData() end

@@ -86,6 +86,7 @@ function F.serviceMenu(parent,player,tool)
         else
             if tool:isEquipped() or tool:isFavorite() then info(menu,tr("Protect")) end
             if g.fuel>.000001 then info(menu,tr("DrainFirst")) end
+            if F.auto.loaded(tool) then info(menu,F.text("Auto_DumpFirst")) end
             if g.canvas or g.clippings>0 then info(menu,tr("LightFirst")) end
         end
     end

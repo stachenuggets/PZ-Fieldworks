@@ -4,12 +4,60 @@
 
 Turn a patch of Kentucky dirt into a working garden. Mow the grass for mulch, roll a bed for planting, then route a treatment line through the crops. A full mower bag covers eight plants. Starting that engine might also bring company.
 
-**[Download Fieldworks](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Build42.zip)** · [Install](#install) · [First row](#your-first-row) · [Chemical Injector](#chemical-injector) · [Artist kits](#artist-kits) · [Build and verify](#build-and-verify)
+**[Download Fieldworks](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Build42.zip)** · [Design plan and handoff](#design-plan-and-handoff) · [Install](#install) · [First row](#your-first-row) · [Chemical Injector](#chemical-injector) · [Artist kits](#artist-kits) · [Build and verify](#build-and-verify)
 
 ![Fieldworks 1993 equipment catalogue with all six machines](docs/Fieldworks-Equipment.png)
 
 > [!IMPORTANT]
 > This is an **offline-tested development build**. The images and motion studies are Blender renders. Live character fit, sound playback, save persistence and multiplayer replication still need a game session. Start with a disposable save.
+
+## Design plan and handoff
+
+**Read this first if you are a contributor or an AI assistant working on this repo.** It records the agreed design and what was added on top of v0.5.0. Please build on it and keep these decisions unless the project owner changes them.
+
+### Agreed design
+
+1. **Till:** Power Tiller (fast, burns gas, attracts zombies) or Seedbed Roller (slow, quiet, no fuel).
+2. **Sow:** Single-Row Dibbler.
+3. **Water:** vanilla watering, or Live Water sprinklers. Fieldworks does not water crops itself.
+4. **Treat:** Chemical Injector, by hand or automatically through Live Water sprinklers.
+5. **Weed:** Wheel Hoe. The Bagging Mower collects grass and sits outside this loop.
+
+- **The water mods stay optional.** Never add LiveWater (`batman_LiveWater`) or Live Water Management (`LiveWaterManagement`) to `require` in `mod.info`. Everything except the automation must work without them.
+- **Four tanks, five supplies.** There is no fifth tank. The player chooses which supplies to load.
+- **Treat only what is wrong.** Never dose a healthy plant, and never fertilize a plant twice, because a second dose harms it.
+
+### Added on top of v0.5.0
+
+| Change | Where |
+| --- | --- |
+| Aphid treatment (`@aphids`, `Base.GardeningSprayAphids`, `cureAphids`). Vanilla tracks aphids separately from flies, so v0.5.0 could not treat them. | `Fieldworks_Injector.lua`, `Fieldworks_World.lua`, `Fieldworks_Menu.lua` |
+| The roller makes furrows on bare dirt. A second pass gives the existing +1 planting bonus. | `Fieldworks_Targets.lua`, `Fieldworks_World.lua`, `Fieldworks_Action.lua` |
+| Loadable tanks and Live Water automation | `Fieldworks_AutoInject.lua` (shared), `Fieldworks_AutoInjectServer.lua`, `Fieldworks_AutoInjectMenu.lua` |
+| An injector with loaded tanks cannot be salvaged | `Fieldworks_Service.lua`, `Fieldworks_ServiceMenu.lua` |
+| Tests | `tests/autoinject.lua`, `tests/world.lua` |
+
+The manual pipe pass, models, animations and mulch are unchanged.
+
+### How the automation works
+
+1. The player drops the Chemical Injector on or beside a Live Water pipe. These are LiveWater's own pipes, not the dropped Iron Pipes used by the manual pass.
+2. They right-click it, pour in supplies (40 doses per tank) and choose **Connect to sprinkler pipe**. It must be connected again after being moved.
+3. The network needs a Live Water Management sensor. That is what identifies the problems.
+4. When LiveWater sends `waterDelivered` for a sprinkler, the server checks each crop in its spray radius:
+   - Mildew, flies, aphids or slugs at level 5 or more get one dose of the matching remedy.
+   - A crop with no fertilizer or compost gets one dose of fertilizer.
+5. Each plant gets at most one dose of each supply per game hour. The right-click menu shows doses applied and any remedy that ran out.
+
+Drip lines do not carry treatments. Areas that are not loaded are not treated. A broken injector does nothing.
+
+### Still to do
+
+- [ ] Play-test in game: tools, animations, loading tanks, treatment through sprinklers.
+- [ ] Test multiplayer. Other players may see out-of-date tank contents until they use the injector.
+- [ ] Show tank status on the Live Water Management computer (a change in that mod).
+- [ ] **Art:** the jug colors now mark tank numbers, not fixed contents. Remove or neutralize any supply names on the jugs.
+- [ ] **Art (optional):** the roller uses its normal push animation when making furrows.
 
 ## Install
 
@@ -23,7 +71,7 @@ The download includes an illustrated handbook at `Fieldworks/common/Handbook.htm
 
 **Start with a five-tile strip of bare outdoor dirt.** Leave a walking lane alongside it. Keep equipment, loose seeds and supplies in your main inventory.
 
-1. **Till.** Right-click the Power Tiller and choose **Draw a row**. Drag from the first plot to the last, or click each end. For a preset length, use your **Rotate Building** key to turn the row. Five successful plots cost 200 mL of gasoline at default settings.
+1. **Till.** Right-click the Power Tiller and choose **Draw a row**. Drag from the first plot to the last, or click each end. For a preset length, use your **Rotate Building** key to turn the row. Five successful plots cost 200 mL of gasoline at default settings. Without fuel, run the Seedbed Roller over bare dirt instead. It is slower and quiet.
 2. **Roll.** Run the Seedbed Roller over the empty furrows. Each prepared furrow gives the next dibbler planting one extra effective Farming level, capped at ten.
 3. **Sow.** Select loose seeds with the Single-Row Dibbler. Try **Row settings → Seed spacing → Every 2 tiles** and choose an alternate crop. A clear five-tile row uses two of the first seed and one of the second.
 
@@ -48,7 +96,7 @@ After an interruption, right-click the same tool and choose **Resume interrupted
 
 ![The operator attaches the brass fitting and sets the CI-4 selector](docs/ChemicalInjector.gif)
 
-**One skid, four remedies, up to eight crops per connection.** The CI-4 fits on one tile. The colors and numbers on the 1993-style jugs match the menu. Supplies come from your main inventory.
+**One skid, four tanks, five supplies, up to eight crops per connection.** The CI-4 fits on one tile. The colors and numbers on the 1993-style jugs match the menu. In a manual pass, supplies come from your main inventory. For automatic treatment through sprinklers, see [how the automation works](#how-the-automation-works).
 
 | Tank | Carry | What gets treated |
 | --- | --- | --- |
@@ -56,6 +104,7 @@ After an interruption, right-click the same tool and choose **Resume interrupted
 | 2 · Yellow | Mildew Spray | Mildew |
 | 3 · Blue | Pest Flies Spray | Flies |
 | 4 · Green | Slug Repellent | Slugs |
+| Any | Aphid Spray | Aphids |
 
 **Lay the line.** Drop an intact **Iron Pipe** on each outdoor tile beside the plants. Pipes connect edge to edge and can branch. Leave a free space beside the first pipe to operate the injector. A three-pipe layout can serve six plants.
 
@@ -79,8 +128,8 @@ The default reach is eight tile steps, including the last step from a pipe to a 
 | --- | --- | --- |
 | Power Tiller | Mechanics 3 | 1.5 L tank, 40 mL per furrow. Replace dull tines. |
 | Bagging Mower | Mechanics 2 | 1 L tank, 25 mL per cut. Collect two tufts per plot. A canvas bag doubles the standard 16-tuft capacity. |
-| Chemical Injector | Maintenance 1 | Select one of four remedies. Each successful treatment uses one carried dose. |
-| Seedbed Roller | Maintenance 2 | Prepare an empty bed once. The bonus belongs to the furrow. |
+| Chemical Injector | Maintenance 1 | Select one of five supplies. Each successful treatment uses one carried dose. |
+| Seedbed Roller | Maintenance 2 | Make furrows in bare dirt without fuel, or prepare an empty bed once. The bonus belongs to the furrow. |
 | Single-Row Dibbler | Maintenance 1 | One viable seed per planted furrow. Choose every first, second or third plot. |
 | Wheel Hoe | Carpentry 1 | Clear loose weeds around crops and spread clippings as mulch. Woody growth stays in place. |
 
@@ -102,9 +151,7 @@ The default reach is eight tile steps, including the last step from a pipe to a 
 
 The powered tools use **17 chassis positions** apiece. Animation events select the wheel angles while the second prop track keeps the cutter spinning. The mower's differently sized front and rear tires turn at different rates. The local operator receives these events. Remote observers may see wheels at their starting angles. Dropped equipment remains still.
 
-## Artist kits
-
-**[Download all kits](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Artist-Kits.zip)** or choose an individual machine. Each folder includes a grip-centred FBX, its PNG texture, a transparent 32 × 32 inventory icon, separate character and equipment animation FBXs, the native game action clip and an editable Blender scene. The original survivor uses a 45-joint PZ-compatible rig.
+## Artist kits**[Download all kits](https://github.com/stachenuggets/PZ-Fieldworks/raw/refs/heads/main/downloads/Fieldworks-Artist-Kits.zip)** or choose an individual machine. Each folder includes a grip-centred FBX, its PNG texture, a transparent 32 × 32 inventory icon, separate character and equipment animation FBXs, the native game action clip and an editable Blender scene. The original survivor uses a 45-joint PZ-compatible rig.
 
 | Tool and alignment notes | Download | Model and source | Motion |
 | --- | --- | --- | --- |
@@ -150,6 +197,6 @@ python tools/check.py
 python tools/release.py --blender blender --out dist
 ```
 
-For read-only checks against a local Build 42 installation, add `--game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid"` to either check or release. The release task rebuilds the artist kits, meshes, wear materials, animations and bindings in a clean directory, then runs seven Lua suites and geometry checks on the extracted mod. It also removes a wheel pose from a temporary copy to confirm that a broken package fails by filename.
+For read-only checks against a local Build 42 installation, add `--game "C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid"` to either check or release. The release task rebuilds the artist kits, meshes, wear materials, animations and bindings in a clean directory, then runs eight Lua suites and geometry checks on the extracted mod. It also removes a wheel pose from a temporary copy to confirm that a broken package fails by filename.
 
 [Editable equipment](art/Fieldworks.blend) · [Push rig](art/Fieldworks-Pushing.blend) · [Craft recipes](Fieldworks/42/media/scripts/Fieldworks_Recipes.txt) · [Maintenance recipes](Fieldworks/42/media/scripts/Fieldworks_PartRecipes.txt) · [Offline tests](tests/)

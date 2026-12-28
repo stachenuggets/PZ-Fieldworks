@@ -18,6 +18,12 @@ function ISFieldworksAction:getDuration()
     local spec=F.types[F.kind(self.item)]
     if not spec or self.character:isTimedActionInstant() then return 1 end
     if self.length==0 then return 90 end
+    -- Opening bare soil by hand is slower than rolling a finished furrow.
+    if spec.till and self.sq then
+        local farming=isClient() and CFarmingSystem or SFarmingSystem
+        local system=farming and farming.instance
+        if system and not system:getLuaObjectOnSquare(self.sq) then return spec.till end
+    end
     return spec.time+12*(self.length-1)
 end
 

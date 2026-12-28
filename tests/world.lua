@@ -184,7 +184,11 @@ end
 local sq = square()
 reject("PowerTiller", nil, "Unavailable")
 reject("Invalid", sq, "Unknown")
-reject("BedRoller", sq, "Furrow")
+local bare = square()
+assert(F.apply("BedRoller", bare, player) and bare.plant and system.tilled == 1)
+assert(not bare.plant.obj.data.FieldworksRolled)
+assert(F.apply("BedRoller", bare, player) and bare.plant.obj.data.FieldworksRolled)
+system.tilled = 0
 reject("WheelHoe", sq, "Crop")
 reject("BagMower", sq, "Grass")
 for _, flag in ipairs({"grave", "stairs", "vehicle", "tree", "busy"}) do
@@ -194,6 +198,7 @@ for _, flag in ipairs({"grave", "stairs", "vehicle", "tree", "busy"}) do
 end
 sq.soil = "gravel"
 reject("PowerTiller", sq, "Soil")
+reject("BedRoller", sq, "Soil")
 sq.soil, sq.z = "dirt", 1
 reject("PowerTiller", sq, "Soil")
 aboveGround = true
@@ -281,3 +286,19 @@ assert(F.apply("BedRoller", other, player))
 assert(F.apply("RowDibbler", other, player, {}, seed))
 assert(other.plant.owner == 82 and other.plant.skill == 10)
 print("World adapter and seed checks passed")
+
+-- Aphids are a separate native disease with their own spray.
+do
+    local bed=square()
+    assert(F.apply("PowerTiller",bed,player) and F.apply("RowDibbler",bed,player,{},seed))
+    local crop,used=bed.plant,0
+    crop.aphidLvl=20
+    crop.cureAphids=function(self,source,uses,skill)
+        assert(source==nil and uses==1 and skill==player.skill)
+        used=used+1
+        self.aphidLvl=0
+    end
+    assert(F.apply("ChemicalInjector",bed,player,{},"@aphids") and used==1)
+    local ok,why=F.apply("ChemicalInjector",bed,player,{},"@aphids")
+    assert(not ok and why=="Healthy" and used==1)
+end

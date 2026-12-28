@@ -1,4 +1,5 @@
 require "Fieldworks_Core"
+require "Fieldworks_AutoInject"
 require "Fieldworks_Gear"
 local F=Fieldworks
 
@@ -61,7 +62,7 @@ function F.serviceAllowed(g,tool,op,part)
     end
     if op=="Salvage" then
         return g.life<=0 and part==tool and g.fuel<=.000001 and g.clippings==0 and
-            not g.canvas and not protected(tool)
+            not g.canvas and not protected(tool) and not F.auto.loaded(tool)
     end
     return false
 end

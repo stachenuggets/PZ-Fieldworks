@@ -42,17 +42,17 @@ PAGES = {
         "Drop one intact Iron Pipe on each tile alongside the crops. Connect tiles edge to edge. "
         "Carry the injector and the treatment in your main inventory. Right-click it and select a tank.",
         "Select the first pipe. Red 1 uses Fertilizer, yellow 2 uses Mildew Spray, blue 3 uses Pest Flies Spray "
-        "and green 4 uses Slug Repellent. Each treated plant costs one dose.",
+        "and green 4 uses Slug Repellent. Aphid Spray can go in any tank. Each treated plant costs one dose.",
         "A pipe does not connect", "Use the item named Iron Pipe. Drop it on the ground outdoors. Walls and "
         "diagonal gaps break the line. The final step from pipe to crop counts toward the reach limit.",
         "The crop was skipped", "Cures need the matching problem. A fertilized or composted crop "
         "cannot receive another fertilizer dose here. Check the carried dose count."),
     "BedRoller": (
         "Prepare the seedbed", "1–5 plots · manual",
-        "Till a strip of soil first. Run the roller along empty, unplanted furrows.",
+        "Run the roller over bare dirt to make furrows slowly, quietly and without fuel. Run it again over empty furrows to prepare the bed.",
         "Follow with the Single-Row Dibbler. A rolled furrow adds one effective Farming level for that "
         "planting, up to level ten. Rolling is optional.",
-        "Needs an empty furrow", "Plain dirt needs a tiller or a hand-dug furrow first. Move on if a crop "
+        "Needs workable soil", "Use bare outdoor dirt or an empty furrow. Move on if a crop "
         "already occupies the square.",
         "Already rolled", "One pass is enough. Plant with the dibbler to use the bonus. Repeating the pass "
         "cannot stack the effect."),

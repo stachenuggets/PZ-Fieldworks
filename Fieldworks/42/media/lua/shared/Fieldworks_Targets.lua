@@ -68,10 +68,13 @@ function F.target(kind, square)
     end
     local work = { system = system, floor = floor, plant = plant, object = object }
 
-    if kind == "PowerTiller" or kind == "BagMower" then
+    -- On bare ground the roller is the quiet, fuel-free tiller. On a furrow it
+    -- prepares the bed instead.
+    local tilling = kind == "PowerTiller" or (kind == "BedRoller" and not plant)
+    if tilling or kind == "BagMower" then
         if plant then return nil, "Occupied" end
         if not square:isFree(false) then return nil, "Blocked" end
-        if kind == "PowerTiller" then
+        if tilling then
             if square:getZ() ~= 0 and not getSandboxOptions():getOptionByName("PlaceDirtAboveground"):getValue() then
                 return nil, "Soil"
             end
